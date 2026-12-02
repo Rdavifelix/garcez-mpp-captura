@@ -8,9 +8,9 @@ Garcez/
 ├── captura/index.html # página de captura — estrutura visual das páginas antigas, copy do Google Doc (O fim do patrimônio no CPF)
 ├── captura-sem-patrimonio/index.html # cópia de captura/ (page_id mpp-captura-sem-patrimonio). Desde 09/10 nenhuma captura pergunta patrimônio: status_qualificacao = nao_perguntado
 ├── captura-v2/index.html # página de captura — estrutura do modelo "Revolução" (metodoagendacheia.com) com identidade Garcez
-├── captura-alugueis/index.html # cópia de captura/ com headline de aluguéis (page_id mpp-captura-alugueis)
-├── captura-imposto/index.html  # cópia de captura/ com headline do imposto do patrimônio (page_id mpp-captura-imposto)
-├── captura-heranca/index.html  # cópia de captura/ com headline de proteger e transferir aos filhos/43% (page_id mpp-captura-heranca)
+├── captura-1-alugueis/index.html # cópia de captura/ com headline de aluguéis (page_id mpp-captura-1-alugueis)
+├── captura-2-imposto/index.html  # cópia de captura/ com headline do imposto do patrimônio (page_id mpp-captura-2-imposto)
+├── captura-3-heranca/index.html  # cópia de captura/ com headline de proteger e transferir aos filhos/43% (page_id mpp-captura-3-heranca)
 └── obrigado/index.html# página de obrigado — 1 botão → grupo do WhatsApp (link do XPzap)
 └── dashboard/         # dashboard de captação (leads da planilha + gasto Meta) — ver dashboard/README.md
 ```
@@ -51,11 +51,12 @@ Mesma página `captura/` (formulário, seções e rastreamento idênticos); muda
 
 | Pasta | page_id | Headline |
 |---|---|---|
-| `captura-alugueis/` | `mpp-captura-alugueis` | Como reduzir drasticamente o imposto retido em seus aluguéis de forma legal, protegendo seus imóveis e patrimônio da Reforma Tributária. |
-| `captura-imposto/` | `mpp-captura-imposto` | A forma secreta e lícita de reduzir drasticamente o imposto do seu patrimônio. Entenda como prevenir antes que o ano mude e o imposto triplique. |
-| `captura-heranca/` | `mpp-captura-heranca` | Como PROTEGER e TRANSFERIR o patrimônio para seus filhos sem ser cobrado pelo imposto e pagar 43% do que você levou a vida inteira para construir. |
+| `captura-1-alugueis/` | `mpp-captura-1-alugueis` | Como reduzir drasticamente o imposto retido em seus aluguéis de forma legal, protegendo seus imóveis e patrimônio da Reforma Tributária. |
+| `captura-2-imposto/` | `mpp-captura-2-imposto` | A forma secreta e lícita de reduzir drasticamente o imposto do seu patrimônio. Entenda como prevenir antes que o ano mude e o imposto triplique. |
+| `captura-3-heranca/` | `mpp-captura-3-heranca` | Como PROTEGER e TRANSFERIR o patrimônio para seus filhos sem ser cobrado pelo imposto e pagar 43% do que você levou a vida inteira para construir. |
 
 Subtítulo das três: "Faça o seu cadastro para a aula e entenda como se prevenir."
+O número da pasta é o número da head (1, 2, 3). Os slugs antigos sem número (`captura-alugueis`, `captura-imposto`, `captura-heranca`) redirecionam pelo `404.html` da raiz, preservando UTMs.
 Ao mudar a data do evento, trocar também nessas três pastas.
 
 ## Fotos do Luiz
