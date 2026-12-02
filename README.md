@@ -8,6 +8,9 @@ Garcez/
 ├── captura/index.html # página de captura — estrutura visual das páginas antigas, copy do Google Doc (O fim do patrimônio no CPF)
 ├── captura-sem-patrimonio/index.html # cópia de captura/ (page_id mpp-captura-sem-patrimonio). Desde 09/10 nenhuma captura pergunta patrimônio: status_qualificacao = nao_perguntado
 ├── captura-v2/index.html # página de captura — estrutura do modelo "Revolução" (metodoagendacheia.com) com identidade Garcez
+├── captura-alugueis/index.html # cópia de captura/ com headline de aluguéis (page_id mpp-captura-alugueis)
+├── captura-imposto/index.html  # cópia de captura/ com headline do imposto do patrimônio (page_id mpp-captura-imposto)
+├── captura-heranca/index.html  # cópia de captura/ com headline da herança/43% (page_id mpp-captura-heranca)
 └── obrigado/index.html# página de obrigado — 1 botão → grupo do WhatsApp (link do XPzap)
 └── dashboard/         # dashboard de captação (leads da planilha + gasto Meta) — ver dashboard/README.md
 ```
@@ -42,6 +45,19 @@ Garcez/
 
 Para criar nova variação: duplicar `captura/`, trocar só o bloco `<h1>` + `.hero-sub` e o `TRACKER_URL`.
 
+### Variações de headline do Workshop (02/12/2026)
+
+Mesma página `captura/` (formulário, seções e rastreamento idênticos); mudam só o `<h1>`, o `.hero-sub`, a meta description e o `PAGE_ID`. Sem a linha "O fim do patrimônio no CPF.".
+
+| Pasta | page_id | Headline |
+|---|---|---|
+| `captura-alugueis/` | `mpp-captura-alugueis` | Como reduzir drasticamente o imposto retido em seus aluguéis de forma legal, protegendo seus imóveis e patrimônio da Reforma Tributária. |
+| `captura-imposto/` | `mpp-captura-imposto` | A forma secreta e lícita de reduzir drasticamente o imposto do seu patrimônio. Entenda como prevenir antes que o ano mude e o imposto triplique. |
+| `captura-heranca/` | `mpp-captura-heranca` | Como transferir seu patrimônio para seus filhos sem passar pelo inventário e sem perder até 43% do que você levou a vida inteira para construir. (headline reservada do Google Doc; o cliente enviou só duas) |
+
+Subtítulo das três: "Faça o seu cadastro para a aula e entenda como se prevenir."
+Ao mudar a data do evento, trocar também nessas três pastas.
+
 ## Fotos do Luiz
 
 As fotos do Luiz já estão nos fundos do hero (`assets/hero.webp`) e da seção "Quem é o Dr. Luiz Garcez?"
@@ -55,7 +71,7 @@ As duas capturas e a obrigado seguem o Google Doc "Versão 01" (O fim do patrim�
 
 ## Pendências / decisões
 
-- Data do evento: 6 de Dezembro (domingo), 19:30, nas 3 capturas (hero, título da seção, FAQ e meta description). Ao mudar de turma, trocar em todas.
+- Data do evento: 6 de Dezembro (domingo), 19:30, nas 6 capturas (hero, título da seção, FAQ e meta description). Ao mudar de turma, trocar em todas.
 - A página de obrigado atual do site tem redirect automático em 10s + botão de suporte. A nova versão é
   propositalmente simples (só o botão), conforme pedido; se quiser o redirect automático de volta, avisar.
 
