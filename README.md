@@ -10,7 +10,7 @@ Garcez/
 ├── captura-v2/index.html # página de captura — estrutura do modelo "Revolução" (metodoagendacheia.com) com identidade Garcez
 ├── captura-alugueis/index.html # cópia de captura/ com headline de aluguéis (page_id mpp-captura-alugueis)
 ├── captura-imposto/index.html  # cópia de captura/ com headline do imposto do patrimônio (page_id mpp-captura-imposto)
-├── captura-heranca/index.html  # cópia de captura/ com headline da herança/43% (page_id mpp-captura-heranca)
+├── captura-heranca/index.html  # cópia de captura/ com headline de proteger e transferir aos filhos/43% (page_id mpp-captura-heranca)
 └── obrigado/index.html# página de obrigado — 1 botão → grupo do WhatsApp (link do XPzap)
 └── dashboard/         # dashboard de captação (leads da planilha + gasto Meta) — ver dashboard/README.md
 ```
@@ -53,7 +53,7 @@ Mesma página `captura/` (formulário, seções e rastreamento idênticos); muda
 |---|---|---|
 | `captura-alugueis/` | `mpp-captura-alugueis` | Como reduzir drasticamente o imposto retido em seus aluguéis de forma legal, protegendo seus imóveis e patrimônio da Reforma Tributária. |
 | `captura-imposto/` | `mpp-captura-imposto` | A forma secreta e lícita de reduzir drasticamente o imposto do seu patrimônio. Entenda como prevenir antes que o ano mude e o imposto triplique. |
-| `captura-heranca/` | `mpp-captura-heranca` | Como transferir seu patrimônio para seus filhos sem passar pelo inventário e sem perder até 43% do que você levou a vida inteira para construir. (headline reservada do Google Doc; o cliente enviou só duas) |
+| `captura-heranca/` | `mpp-captura-heranca` | Como PROTEGER e TRANSFERIR o patrimônio para seus filhos sem ser cobrado pelo imposto e pagar 43% do que você levou a vida inteira para construir. |
 
 Subtítulo das três: "Faça o seu cadastro para a aula e entenda como se prevenir."
 Ao mudar a data do evento, trocar também nessas três pastas.
