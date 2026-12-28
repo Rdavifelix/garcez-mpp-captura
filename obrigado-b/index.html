@@ -21,8 +21,9 @@
     // Link do grupo do WhatsApp (mesmo da obrigado; pode ser o redirect do XPzap).
     GROUP_URL: 'https://chat.whatsapp.com/HBlkd53hgfTDhgcqObq6vs',
     // Webhook (Make) que recebe as respostas da pesquisa, em JSON, com o lead_id da captura.
-    // Vazio = as respostas vão só para o Pixel (eventos SurveyAnswer / SurveyComplete).
-    PESQUISA_WEBHOOK_URL: '',
+    // É o mesmo webhook das capturas: no Make, filtrar por tipo = 'pesquisa_obrigado' e atualizar a linha
+    // do lead pelo lead_id, para não criar um lead novo a cada resposta. Vazio = respostas só no Pixel.
+    PESQUISA_WEBHOOK_URL: 'https://hook.us2.make.com/5itm6cg6i89rjtk9mogmbhv1qg2m1loh',
     // Endpoint do tracker (mesmo da página de captura). Deixe '' para desligar.
     TRACKER_URL: '',
   };
