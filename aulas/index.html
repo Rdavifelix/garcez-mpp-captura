@@ -11,7 +11,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="../assets/favicon-180.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 
   <script>
   /* ============================================================
@@ -63,6 +63,8 @@
     :root {
       --gold: #ae8b44; --gold-soft: #c9a35a;
       --navy: #02092b; --bg: #01030c;
+      --ouro: linear-gradient(135deg, #f1d999 0%, #c9a35a 45%, #8f6f2c 100%);
+      --serif: 'Playfair Display', Georgia, serif;
       --line: rgba(255,255,255,.13);
       --ink: #fff; --ink-soft: #d3d6dd; --ink-mute: #9a9eaa;
       --wa: #25d366; --wa-deep: #1da851;
@@ -79,16 +81,15 @@
     body::before {
       content: ''; position: absolute; top: 0; left: 0; right: 0; height: 760px; z-index: -1;
       background:
-        radial-gradient(70% 40% at 15% 0%, rgba(230,170,60,.38), rgba(230,170,60,0) 70%),
-        radial-gradient(80% 45% at 95% 12%, rgba(40,110,255,.42), rgba(40,110,255,0) 70%),
-        linear-gradient(180deg, #0a1a5c 0%, var(--navy) 50%, var(--bg) 100%);
+        radial-gradient(60% 34% at 50% 0%, rgba(201,163,90,.20), rgba(201,163,90,0) 72%),
+        linear-gradient(180deg, #060d2e 0%, var(--bg) 70%);
     }
     img { max-width: 100%; display: block; }
     button { font: inherit; color: inherit; }
     a { color: inherit; }
     .wrap { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 16px; }
     .accent { color: var(--gold-soft); }
-    .claro { color: #ffd98a; }
+    .claro { background: var(--ouro); -webkit-background-clip: text; background-clip: text; color: transparent; }
     :focus-visible { outline: 3px solid var(--gold-soft); outline-offset: 3px; }
     [hidden] { display: none !important; }
     .btn.so-pc { display: none; }
@@ -96,7 +97,7 @@
     /* ---------- Topo ---------- */
     .topbar .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 58px; }
     .topbar img { height: 34px; width: auto; object-fit: contain; }
-    .topbar .selo { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: #8df5b3; }
+    .topbar .selo { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-soft); }
     .topbar .selo svg { width: 16px; height: 16px; }
     .topbar .btn { display: none; }
 
@@ -104,49 +105,43 @@
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
       min-height: 48px; padding: 10px 18px; border-radius: 6px; border: 0; cursor: pointer;
-      font-weight: 700; font-size: 16px; text-decoration: none; white-space: nowrap;
+      font-weight: 600; font-size: 16px; letter-spacing: .01em; text-decoration: none; white-space: nowrap;
     }
     .btn svg { width: 22px; height: 22px; flex: none; }
-    .btn-play { background: #fff; color: #0a0a0a; }
-    .btn-cinza { background: rgba(60,66,84,.78); color: #fff; }
-    .btn-wa { background: linear-gradient(180deg, var(--wa), var(--wa-deep)); color: #fff; }
+    .btn-play { background: var(--ouro); color: #1a1405; }
+    .btn-cinza { background: rgba(255,255,255,.04); color: #fff; border: 1px solid rgba(201,163,90,.55); }
+    .btn-wa { background: rgba(255,255,255,.04); color: #fff; border: 1px solid rgba(201,163,90,.55); }
+    .btn-wa svg, .btn-cinza.js-grupo svg { color: var(--wa); }
+    .btn-wa.cheio { background: linear-gradient(180deg, var(--wa), var(--wa-deep)); border: 0; }
+    .btn-wa.cheio svg { color: #fff; }
 
     /* ---------- Cartaz ---------- */
     .cartaz {
       position: relative; overflow: hidden; margin-top: 6px;
       aspect-ratio: 1 / 1.05; border-radius: 14px;
-      border: 1px solid rgba(255,255,255,.22);
-      box-shadow: 0 24px 60px rgba(0,0,0,.55);
-      background: linear-gradient(160deg, #10247a 0%, #071247 45%, #02092b 100%);
+      border: 1px solid rgba(201,163,90,.45);
+      box-shadow: 0 30px 70px rgba(0,0,0,.6), inset 0 0 0 5px #050a1f, inset 0 0 0 6px rgba(201,163,90,.22);
+      background: linear-gradient(170deg, #0b1440 0%, #050a1f 55%, #01030c 100%);
       display: flex; flex-direction: column; justify-content: flex-end; align-items: center;
       padding: 18px 14px 14px; text-align: center;
     }
-    /* Luzes coloridas que se movem devagar atrás do logo */
-    .cartaz::before, .cartaz::after {
-      content: ''; position: absolute; border-radius: 50%; filter: blur(50px); pointer-events: none;
-    }
+    /* Halo dourado discreto atrás do logo, respirando devagar */
     .cartaz::before {
-      width: 95%; aspect-ratio: 1; left: -30%; top: -12%;
-      background: radial-gradient(circle, rgba(245,180,60,.85), rgba(245,180,60,0) 68%);
-      animation: luz1 14s ease-in-out infinite alternate;
+      content: ''; position: absolute; width: 120%; aspect-ratio: 1; left: -10%; top: -38%;
+      background: radial-gradient(circle, rgba(201,163,90,.42), rgba(201,163,90,0) 62%);
+      animation: halo 9s ease-in-out infinite alternate; pointer-events: none;
     }
-    .cartaz::after {
-      width: 100%; aspect-ratio: 1; right: -38%; top: 22%;
-      background: radial-gradient(circle, rgba(30,120,255,.8), rgba(0,200,220,.25) 45%, rgba(0,200,220,0) 70%);
-      animation: luz2 18s ease-in-out infinite alternate;
-    }
-    @keyframes luz1 { to { transform: translate(38%, 22%) scale(1.15); } }
-    @keyframes luz2 { to { transform: translate(-34%, -20%) scale(.9); } }
+    @keyframes halo { from { opacity: .65; } to { opacity: 1; } }
     .cartaz .base {
       position: absolute !important; inset: 0;
-      background: linear-gradient(180deg, rgba(1,3,12,0) 40%, rgba(1,3,12,.88) 100%);
+      background: linear-gradient(180deg, rgba(1,3,12,0) 45%, rgba(1,3,12,.85) 100%);
     }
-    @media (prefers-reduced-motion: reduce) { .cartaz::before, .cartaz::after { animation: none; } }
+    @media (prefers-reduced-motion: reduce) { .cartaz::before { animation: none; } }
     .cartaz > * { position: relative; z-index: 1; }
     .cartaz .base { z-index: 0; }
     .cartaz .arte { width: 88%; height: auto; object-fit: contain; max-width: 420px; margin-bottom: auto; margin-top: 12%; filter: drop-shadow(0 10px 26px rgba(0,0,0,.6)); }
     h1 { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-    .quando { font-size: 15px; font-weight: 500; margin-bottom: 14px; }
+    .quando { font-size: 14px; font-weight: 400; letter-spacing: .04em; color: var(--ink-soft); margin-bottom: 16px; }
     .quando .sep { color: var(--gold-soft); margin: 0 6px; }
     .acoes { display: flex; gap: 10px; width: 100%; }
     .acoes .btn { flex: 1; }
@@ -154,7 +149,7 @@
 
     /* ---------- Fileira de aulas ---------- */
     .fila { padding-top: 26px; }
-    .fila h2 { font-size: 19px; font-weight: 700; margin-bottom: 10px; }
+    .fila h2 { font-family: var(--serif); font-size: 22px; font-weight: 600; margin-bottom: 12px; }
     .trilho {
       display: flex; align-items: flex-start; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 16px;
       margin: 0 -16px; padding: 4px 16px 10px; scrollbar-width: none;
@@ -163,47 +158,44 @@
     .ep { display: block; flex: 0 0 68%; max-width: 300px; scroll-snap-align: start; text-align: left; background: none; border: 0; cursor: pointer; padding: 0; }
     .capa {
       position: relative; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden;
-      background: linear-gradient(120deg, var(--c1) 0%, var(--c2) 100%);
-      --c1: #5a3a05; --c2: #e0a93a; --cn: #ffe2a0;
+      background: linear-gradient(150deg, #0d1640 0%, #050a1f 60%, #02040f 100%);
+      border: 1px solid rgba(201,163,90,.38);
     }
-    .capa::before { content: ''; position: absolute; inset: 0; background: radial-gradient(60% 90% at 78% 50%, rgba(255,255,255,.28), rgba(255,255,255,0) 70%); }
-    .capa.azul  { --c1: #061a6e; --c2: #2f7bff; --cn: #bcd6ff; }
-    .capa.verde { --c1: #04403f; --c2: #19b8a6; --cn: #b8fff1; }
-    .capa.vinho { --c1: #4a0b25; --c2: #d2553f; --cn: #ffd0c2; }
-    .capa img { position: absolute; right: 2%; bottom: 0; height: 96%; width: auto; max-width: none; object-fit: contain; }
-    .capa.c2 img { right: 8%; height: 104%; }
+    .capa::before { content: ''; position: absolute; inset: 0; background: radial-gradient(55% 80% at 80% 45%, rgba(201,163,90,.22), rgba(201,163,90,0) 70%); }
+    .capa img { position: absolute; right: 6%; top: 50%; transform: translateY(-50%); height: 62%; width: auto; max-width: none; object-fit: contain; opacity: .16; }
+    .capa .rotulo { position: absolute; left: 16px; top: 14px; font-size: 11px; font-weight: 500; letter-spacing: .22em; text-transform: uppercase; color: var(--gold-soft); }
     .capa .num {
-      position: absolute; left: 10px; bottom: -6px;
-      font-size: 76px; font-weight: 800; line-height: 1; color: rgba(1,3,12,.55);
-      -webkit-text-stroke: 2px var(--cn);
+      position: absolute; left: 16px; bottom: 12px;
+      font-family: var(--serif); font-size: 80px; font-weight: 600; line-height: 1;
+      background: var(--ouro); -webkit-background-clip: text; background-clip: text; color: transparent;
     }
     .capa .chip {
-      position: absolute; left: 10px; bottom: 10px;
-      padding: 4px 10px; border-radius: 4px; background: #fff; color: #1a1405;
-      font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;
+      position: absolute; left: 16px; bottom: 16px;
+      font-family: var(--serif); font-size: 24px; font-weight: 600; line-height: 1.1;
+      background: var(--ouro); -webkit-background-clip: text; background-clip: text; color: transparent;
     }
     .capa .play {
-      position: absolute; left: 10px; top: 10px;
-      width: 34px; height: 34px; border-radius: 50%;
-      background: rgba(1,3,12,.55); border: 1.5px solid #fff;
+      position: absolute; right: 14px; bottom: 14px;
+      width: 38px; height: 38px; border-radius: 50%;
+      border: 1px solid var(--gold-soft); color: var(--gold-soft);
       display: flex; align-items: center; justify-content: center;
     }
     .capa .play svg { width: 14px; height: 14px; margin-left: 2px; }
-    .ep-tit { font-size: 15px; font-weight: 600; line-height: 1.3; margin-top: 8px; }
+    .ep-tit { font-size: 15px; font-weight: 500; line-height: 1.35; margin-top: 10px; }
     .ep-dur { font-size: 13px; color: var(--ink-mute); margin-top: 2px; }
 
     /* ---------- Família ---------- */
     .familia {
       margin-top: 22px; padding: 16px; border-radius: 10px;
-      border: 1px solid rgba(255,255,255,.16);
-      background: linear-gradient(120deg, #7a4d08 0%, #1b2f9a 60%, #0a1a5c 100%);
+      border: 1px solid rgba(201,163,90,.45);
+      background: linear-gradient(135deg, rgba(201,163,90,.14), rgba(5,10,31,.6) 60%);
     }
-    .familia h2 { font-size: 18px; line-height: 1.25; font-weight: 700; margin-bottom: 12px; }
+    .familia h2 { font-family: var(--serif); font-size: 21px; line-height: 1.25; font-weight: 600; margin-bottom: 14px; }
     .familia .btn { width: 100%; }
 
     /* ---------- Mais informações (recolhido) ---------- */
     .mais { padding-top: 28px; }
-    .mais h2 { font-size: 19px; font-weight: 700; margin-bottom: 6px; }
+    .mais h2 { font-family: var(--serif); font-size: 22px; font-weight: 600; margin-bottom: 6px; }
     .mais details { border-bottom: 1px solid var(--line); }
     .mais summary {
       list-style: none; cursor: pointer; padding: 15px 0;
@@ -235,6 +227,7 @@
     .aba.ativa { color: #fff; }
     .aba.wa { color: #fff; }
     .aba.wa svg { color: var(--wa); }
+    .aba.ativa svg { color: var(--gold-soft); }
 
     /* ---------- Tela do vídeo ---------- */
     .modal { position: fixed; inset: 0; z-index: 50; display: none; flex-direction: column; background: #000; overflow-y: auto; }
@@ -258,11 +251,10 @@
       .topbar .btn { display: inline-flex; }
       .topbar .selo { margin-left: auto; margin-right: 18px; font-size: 14px; }
       .cartaz {
-        aspect-ratio: auto; min-height: 460px; align-items: flex-start; justify-content: center;
-        padding: 44px 48px; text-align: left;
+        aspect-ratio: auto; min-height: 420px; align-items: center; justify-content: center;
+        padding: 44px 48px; text-align: center;
       }
-      .cartaz::before { width: 46%; left: -6%; top: -30%; }
-      .cartaz::after { width: 52%; right: -6%; top: -10%; }
+      .cartaz::before { width: 60%; left: 20%; top: -70%; }
       .cartaz .base { background: linear-gradient(180deg, rgba(1,3,12,0) 55%, rgba(1,3,12,.6) 100%); }
       .cartaz .arte { width: 440px; margin: 0 0 26px; }
       .quando { font-size: 19px; margin-bottom: 20px; }
@@ -270,14 +262,15 @@
       .acoes .btn { flex: none; min-height: 56px; padding: 12px 30px; font-size: 18px; }
       .btn.so-pc { display: inline-flex; }
       .acoes .js-grupo { display: none; } /* no computador o grupo fica no topo */
-      .fila h2, .mais h2 { font-size: 24px; }
+      .fila h2, .mais h2 { font-size: 28px; }
       .trilho { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; overflow: visible; }
       .ep { max-width: none; }
-      .ep:hover .capa { outline: 2px solid #fff; }
+      .ep:hover .capa { border-color: var(--gold-soft); box-shadow: 0 0 0 1px var(--gold-soft), 0 14px 40px rgba(201,163,90,.18); }
       .capa .num { font-size: 96px; }
+      .capa .chip { font-size: 28px; }
       .ep-tit { font-size: 17px; }
       .familia { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 22px 28px; margin-top: 30px; }
-      .familia h2 { font-size: 22px; margin: 0; }
+      .familia h2 { font-size: 26px; margin: 0; }
       .familia .btn { width: auto; }
       .mais { padding-top: 40px; }
       .modal-topo { padding: 14px 40px; }
@@ -326,28 +319,28 @@
 
         <button type="button" class="ep js-video" data-i="0" data-video="boasvindas" data-rotulo="Recado" data-titulo="Recado do Dr. Luiz Garcez"
                 data-desc="Quem ele é, o que você vai entender no dia e por que assistir às aulas antes.">
-          <div class="capa c2"><img src="../assets/luiz-corpo-cut-600.webp" alt=""><span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span><span class="chip">Comece aqui</span></div>
+          <div class="capa"><img src="../assets/logo-colunas.png" alt=""><span class="rotulo">Boas-vindas</span><span class="chip">Comece aqui</span><span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span></div>
           <div class="ep-tit">Recado do Dr. Luiz Garcez</div>
           <div class="ep-dur"><span class="pend">[duração]</span></div>
         </button>
 
         <button type="button" class="ep js-video" data-i="1" data-video="aula1" data-rotulo="Aula 1" data-titulo="Aula 1: O imposto sobre os seus aluguéis"
                 data-desc="Como pagar menos imposto sobre os aluguéis, dentro da lei, com a Reforma Tributária chegando?">
-          <div class="capa azul"><img src="../assets/luiz-retrato-cut-600.webp" alt=""><span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span><span class="num">1</span></div>
+          <div class="capa"><img src="../assets/logo-colunas.png" alt=""><span class="rotulo">Aula</span><span class="num">1</span><span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span></div>
           <div class="ep-tit">O imposto sobre os seus aluguéis</div>
           <div class="ep-dur"><span class="pend">[duração]</span></div>
         </button>
 
         <button type="button" class="ep js-video" data-i="2" data-video="aula2" data-rotulo="Aula 2" data-titulo="Aula 2: O imposto sobre o seu patrimônio"
                 data-desc="O que muda no imposto do patrimônio com a virada do ano e o que dá para organizar antes?">
-          <div class="capa c2 verde"><img src="../assets/luiz-corpo-cut-600.webp" alt=""><span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span><span class="num">2</span></div>
+          <div class="capa"><img src="../assets/logo-colunas.png" alt=""><span class="rotulo">Aula</span><span class="num">2</span><span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span></div>
           <div class="ep-tit">O imposto sobre o seu patrimônio</div>
           <div class="ep-dur"><span class="pend">[duração]</span></div>
         </button>
 
         <button type="button" class="ep js-video" data-i="3" data-video="aula3" data-rotulo="Aula 3" data-titulo="Aula 3: A herança dos seus filhos"
                 data-desc="Como proteger e transferir o patrimônio para os filhos sem depender de inventário?">
-          <div class="capa vinho"><img src="../assets/luiz-retrato-cut-600.webp" alt=""><span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span><span class="num">3</span></div>
+          <div class="capa"><img src="../assets/logo-colunas.png" alt=""><span class="rotulo">Aula</span><span class="num">3</span><span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span></div>
           <div class="ep-tit">A herança dos seus filhos</div>
           <div class="ep-dur"><span class="pend">[duração]</span></div>
         </button>
@@ -434,7 +427,7 @@
     <div class="modal-pe">
       <p id="modalDesc"></p>
       <button type="button" class="btn btn-play" id="modalProx"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg> <span id="modalProxTxt"></span></button>
-      <a class="btn btn-wa js-grupo" id="modalGrupo" data-local="fim-das-aulas" href="https://chat.whatsapp.com/HBlkd53hgfTDhgcqObq6vs" rel="noopener" hidden><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.1.6 4.2 1.6 6L4 29l8.2-1.6c1.8.9 3.7 1.4 5.8 1.4 6.6 0 12-5.4 12-12S22.6 3 16 3zm0 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-4.9 1 1-4.8-.2-.4c-1-1.6-1.5-3.4-1.5-5.3C5 9.5 9.9 4.6 16 4.6S27 9.5 27 15.6 22.1 24.8 16 24.8zm5.6-6.8c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-1.8-.9-3-1.6-4.2-3.6-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5 0-.2-.7-1.7-1-2.3-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.3 5.2 4.6 2 .8 2.7.9 3.7.8.6-.1 1.8-.7 2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.2-.6-.4z"/></svg> Entrar no grupo do WhatsApp</a>
+      <a class="btn btn-wa cheio js-grupo" id="modalGrupo" data-local="fim-das-aulas" href="https://chat.whatsapp.com/HBlkd53hgfTDhgcqObq6vs" rel="noopener" hidden><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.1.6 4.2 1.6 6L4 29l8.2-1.6c1.8.9 3.7 1.4 5.8 1.4 6.6 0 12-5.4 12-12S22.6 3 16 3zm0 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-4.9 1 1-4.8-.2-.4c-1-1.6-1.5-3.4-1.5-5.3C5 9.5 9.9 4.6 16 4.6S27 9.5 27 15.6 22.1 24.8 16 24.8zm5.6-6.8c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-1.8-.9-3-1.6-4.2-3.6-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5 0-.2-.7-1.7-1-2.3-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.3 5.2 4.6 2 .8 2.7.9 3.7.8.6-.1 1.8-.7 2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.2-.6-.4z"/></svg> Entrar no grupo do WhatsApp</a>
     </div>
   </div>
 
