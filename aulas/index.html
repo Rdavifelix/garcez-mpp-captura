@@ -62,232 +62,206 @@
   <style>
     :root {
       --gold: #ae8b44; --gold-soft: #c9a35a;
-      --bg: #01040f; --bg-elev: #0b1124; --bg-card: #10172e;
-      --line: rgba(255,255,255,.12); --line-gold: rgba(174,139,68,.35);
+      --navy: #02092b; --bg: #01030c;
+      --line: rgba(255,255,255,.13);
       --ink: #fff; --ink-soft: #d3d6dd; --ink-mute: #9a9eaa;
       --wa: #25d366; --wa-deep: #1da851;
-      --radius: 10px;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
     body {
       font-family: 'Poppins', system-ui, sans-serif;
-      background: var(--bg); color: var(--ink);
-      font-size: 17px; line-height: 1.55;
-      padding-bottom: 84px; /* espaço da barra fixa no celular */
+      color: var(--ink); font-size: 16px; line-height: 1.5;
+      background: var(--bg);
+      padding-bottom: calc(74px + env(safe-area-inset-bottom)); /* espaço das abas no celular */
       -webkit-font-smoothing: antialiased;
+    }
+    /* Lavagem de cor atrás do cartaz, na paleta do workshop */
+    body::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 760px; z-index: -1;
+      background:
+        radial-gradient(90% 55% at 50% 0%, rgba(174,139,68,.42), rgba(174,139,68,0) 70%),
+        linear-gradient(180deg, #0b1a52 0%, var(--navy) 45%, var(--bg) 100%);
     }
     img { max-width: 100%; display: block; }
     button { font: inherit; color: inherit; }
-    .wrap { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 18px; }
+    a { color: inherit; }
+    .wrap { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 16px; }
     .accent { color: var(--gold-soft); }
     :focus-visible { outline: 3px solid var(--gold-soft); outline-offset: 3px; }
+    [hidden] { display: none !important; }
+    .btn.so-pc { display: none; }
 
     /* ---------- Topo ---------- */
-    .topbar { position: absolute; top: 0; left: 0; right: 0; z-index: 5; background: linear-gradient(180deg, rgba(1,4,15,.85), rgba(1,4,15,0)); }
-    .topbar .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 64px; }
-    .topbar img { height: 40px; width: auto; }
+    .topbar .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 58px; }
+    .topbar img { height: 34px; width: auto; }
+    .topbar .selo { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: #8df5b3; }
+    .topbar .selo svg { width: 16px; height: 16px; }
     .topbar .btn { display: none; }
 
     /* ---------- Botões ---------- */
     .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-      min-height: 58px; padding: 14px 26px; border-radius: 8px; border: 0; cursor: pointer;
-      font-weight: 700; font-size: 18px; text-decoration: none;
-      transition: transform .15s ease, background .15s ease;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 48px; padding: 10px 18px; border-radius: 6px; border: 0; cursor: pointer;
+      font-weight: 700; font-size: 16px; text-decoration: none; white-space: nowrap;
     }
-    .btn svg { width: 24px; height: 24px; flex: none; }
-    .btn:hover { transform: translateY(-1px); }
+    .btn svg { width: 22px; height: 22px; flex: none; }
     .btn-play { background: #fff; color: #0a0a0a; }
-    .btn-play:hover { background: #e6e6e6; }
+    .btn-cinza { background: rgba(60,66,84,.78); color: #fff; }
     .btn-wa { background: linear-gradient(180deg, var(--wa), var(--wa-deep)); color: #fff; }
-    .btn-ghost { background: rgba(255,255,255,.14); color: #fff; }
-    .btn-ghost:hover { background: rgba(255,255,255,.22); }
-    .btn-sm { min-height: 44px; padding: 8px 16px; font-size: 15px; }
-    .btn-sm svg { width: 20px; height: 20px; }
-    [hidden] { display: none !important; }
 
-    /* ---------- Destaque ---------- */
-    .hero { position: relative; overflow: hidden; }
-    .hero-photo { position: absolute; inset: 0; }
-    .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; }
-    .hero-photo::after {
+    /* ---------- Cartaz ---------- */
+    .cartaz {
+      position: relative; overflow: hidden; margin-top: 6px;
+      aspect-ratio: 4 / 5; border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.22);
+      box-shadow: 0 24px 60px rgba(0,0,0,.55);
+      background: var(--navy) url('../assets/secao-02.webp') 50% 0 / cover no-repeat;
+      display: flex; flex-direction: column; justify-content: flex-end; align-items: center;
+      padding: 18px 14px 14px; text-align: center;
+    }
+    .cartaz::before {
       content: ''; position: absolute; inset: 0;
-      background: linear-gradient(180deg, rgba(1,4,15,.35) 0%, rgba(1,4,15,0) 22%, rgba(1,4,15,.55) 52%, var(--bg) 88%);
+      background:
+        radial-gradient(70% 38% at 50% 36%, rgba(201,163,90,.5), rgba(201,163,90,0) 72%),
+        linear-gradient(180deg, rgba(2,9,43,.55) 0%, rgba(2,9,43,.72) 45%, #01030c 100%);
     }
-    .hero-body { position: relative; padding: 60vw 0 18px; text-align: center; }
-    .selo {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 7px 14px; border-radius: 999px;
-      background: rgba(37,211,102,.16); border: 1px solid rgba(37,211,102,.5);
-      color: #8df5b3; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
-      margin-bottom: 14px;
-    }
-    .selo svg { width: 16px; height: 16px; }
-    h1 { font-size: clamp(28px, 7.4vw, 56px); line-height: 1.08; font-weight: 800; letter-spacing: -.01em; margin-bottom: 12px; }
-    .quando { font-size: 17px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+    .cartaz > * { position: relative; }
+    .cartaz .arte { width: 86%; height: auto; max-width: 420px; margin-bottom: auto; margin-top: 16%; filter: drop-shadow(0 10px 26px rgba(0,0,0,.6)); }
+    h1 { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .quando { font-size: 15px; font-weight: 500; margin-bottom: 14px; }
     .quando .sep { color: var(--gold-soft); margin: 0 6px; }
-    .hero-sub { color: var(--ink-soft); margin-bottom: 20px; }
-    .hero .btn-play { width: 100%; }
-    .atalhos { display: flex; justify-content: center; gap: 6px; margin-top: 16px; }
-    .atalho {
-      flex: 1; max-width: 130px; background: none; border: 0; cursor: pointer; text-decoration: none; color: var(--ink);
-      display: flex; flex-direction: column; align-items: center; gap: 6px;
-      padding: 8px 4px; border-radius: 8px; font-size: 13px; font-weight: 500; line-height: 1.2;
-    }
-    .atalho:hover { background: rgba(255,255,255,.08); }
-    .atalho svg { width: 28px; height: 28px; }
-    .atalho.wa svg { color: var(--wa); }
+    .acoes { display: flex; gap: 10px; width: 100%; }
+    .acoes .btn { flex: 1; }
+    .pend { color: var(--gold-soft); border-bottom: 1px dashed var(--gold-soft); font-weight: 600; }
 
     /* ---------- Fileira de aulas ---------- */
-    .fila { padding: 18px 0 8px; }
-    .fila h2, .mais h2 { font-size: 21px; font-weight: 700; margin-bottom: 4px; }
-    .fila-sub { color: var(--ink-mute); font-size: 15px; margin-bottom: 14px; }
-    .eps { display: grid; gap: 4px; }
-    .ep {
-      display: grid; grid-template-columns: 42% 1fr; gap: 6px 14px; align-items: center;
-      width: 100%; text-align: left; background: none; border: 0; cursor: pointer;
-      padding: 12px 0; border-bottom: 1px solid var(--line);
+    .fila { padding-top: 26px; }
+    .fila h2 { font-size: 19px; font-weight: 700; margin-bottom: 10px; }
+    .trilho {
+      display: flex; align-items: flex-start; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 16px;
+      margin: 0 -16px; padding: 4px 16px 10px; scrollbar-width: none;
     }
-    .ep:last-child { border-bottom: 0; }
-    .capa { position: relative; aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden; background: #070c1d; }
-    .capa img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 14%; transition: transform .25s ease; }
-    .capa.c2 img { object-position: 50% 6%; }
-    .capa.c3 img { transform: scaleX(-1); }
-    .capa::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(1,4,15,0) 45%, rgba(1,4,15,.75) 100%); }
+    .trilho::-webkit-scrollbar { display: none; }
+    .ep { display: block; flex: 0 0 68%; max-width: 300px; scroll-snap-align: start; text-align: left; background: none; border: 0; cursor: pointer; padding: 0; }
+    .capa {
+      position: relative; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden;
+      background:
+        radial-gradient(60% 90% at 78% 55%, rgba(201,163,90,.55), rgba(201,163,90,0) 70%),
+        linear-gradient(120deg, #02092b 0%, #0b1a52 100%);
+    }
+    .capa img { position: absolute; right: 2%; bottom: 0; height: 96%; width: auto; }
+    .capa.c2 img { right: 8%; height: 104%; }
     .capa .num {
-      position: absolute; z-index: 2; left: 8px; bottom: 2px;
-      font-size: 44px; font-weight: 800; line-height: 1; color: transparent;
-      -webkit-text-stroke: 2px var(--gold-soft);
+      position: absolute; left: 10px; bottom: -6px;
+      font-size: 76px; font-weight: 800; line-height: 1; color: var(--bg);
+      -webkit-text-stroke: 2px var(--gold-soft); text-shadow: 0 0 18px rgba(0,0,0,.5);
+    }
+    .capa .chip {
+      position: absolute; left: 10px; bottom: 10px;
+      padding: 4px 10px; border-radius: 4px; background: var(--gold); color: #1a1405;
+      font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;
     }
     .capa .play {
-      position: absolute; z-index: 2; left: 50%; top: 50%; transform: translate(-50%,-50%);
-      width: 46px; height: 46px; border-radius: 50%;
-      background: rgba(1,4,15,.6); border: 2px solid #fff;
+      position: absolute; left: 10px; top: 10px;
+      width: 34px; height: 34px; border-radius: 50%;
+      background: rgba(1,3,12,.55); border: 1.5px solid #fff;
       display: flex; align-items: center; justify-content: center;
     }
-    .capa .play svg { width: 20px; height: 20px; margin-left: 3px; }
-    .ep-meta { min-width: 0; }
-    .ep-tag { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--gold-soft); }
-    .ep-tit { font-size: 17px; font-weight: 700; line-height: 1.25; margin: 2px 0 4px; }
-    .ep-dur { font-size: 14px; color: var(--ink-mute); }
-    .ep-desc { grid-column: 1 / -1; color: var(--ink-soft); font-size: 15px; line-height: 1.45; }
-
-    .pend {
-      display: inline-block; padding: 1px 7px; border-radius: 5px;
-      border: 1px dashed var(--gold-soft); color: var(--gold-soft);
-      background: rgba(174,139,68,.08); font-size: .88em; font-weight: 600;
-    }
+    .capa .play svg { width: 14px; height: 14px; margin-left: 2px; }
+    .ep-tit { font-size: 15px; font-weight: 600; line-height: 1.3; margin-top: 8px; }
+    .ep-dur { font-size: 13px; color: var(--ink-mute); margin-top: 2px; }
 
     /* ---------- Família ---------- */
     .familia {
-      margin: 22px 0 8px; padding: 22px 20px; border-radius: 14px;
-      border: 1px solid var(--line-gold);
-      background: linear-gradient(135deg, rgba(174,139,68,.2), rgba(16,23,46,.7) 65%);
+      margin-top: 22px; padding: 16px; border-radius: 10px;
+      border: 1px solid rgba(174,139,68,.4);
+      background: linear-gradient(135deg, rgba(174,139,68,.22), rgba(2,9,43,.6) 70%);
     }
-    .familia h2 { font-size: 22px; line-height: 1.2; font-weight: 800; margin-bottom: 6px; }
-    .familia p { color: var(--ink-soft); font-size: 16px; margin-bottom: 16px; }
+    .familia h2 { font-size: 18px; line-height: 1.25; font-weight: 700; margin-bottom: 12px; }
     .familia .btn { width: 100%; }
 
-    /* ---------- Mais informações (tudo recolhido) ---------- */
-    .mais { padding: 26px 0 10px; }
-    .mais h2 { margin-bottom: 12px; }
-    .mais details { border-top: 1px solid var(--line); }
-    .mais details:last-of-type { border-bottom: 1px solid var(--line); }
+    /* ---------- Mais informações (recolhido) ---------- */
+    .mais { padding-top: 28px; }
+    .mais h2 { font-size: 19px; font-weight: 700; margin-bottom: 6px; }
+    .mais details { border-bottom: 1px solid var(--line); }
     .mais summary {
-      list-style: none; cursor: pointer; padding: 18px 2px;
-      display: flex; justify-content: space-between; align-items: center; gap: 16px;
-      font-size: 17px; font-weight: 600;
+      list-style: none; cursor: pointer; padding: 15px 0;
+      display: flex; justify-content: space-between; align-items: center; gap: 14px;
+      font-size: 16px; font-weight: 500;
     }
     .mais summary::-webkit-details-marker { display: none; }
-    .mais summary::after { content: '+'; flex: none; font-size: 26px; line-height: 1; color: var(--gold-soft); }
+    .mais summary::after { content: '+'; flex: none; font-size: 24px; line-height: 1; color: var(--gold-soft); }
     .mais details[open] summary::after { content: '–'; }
-    .resp { padding: 0 2px 20px; color: var(--ink-soft); font-size: 16px; max-width: 820px; }
+    .resp { padding: 0 0 16px; color: var(--ink-soft); font-size: 15px; max-width: 760px; }
     .resp strong { color: var(--ink); }
-    .resp p + p { margin-top: 10px; }
-    .lista { list-style: none; margin-top: 12px; display: grid; gap: 10px; }
-    .lista li { position: relative; padding-left: 26px; color: var(--ink); }
-    .lista li::before { content: ''; position: absolute; left: 4px; top: .55em; width: 9px; height: 9px; border-radius: 50%; background: var(--gold-soft); }
-    .fotos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 14px 0; }
-    .foto {
-      aspect-ratio: 4 / 3; border-radius: 8px; overflow: hidden;
-      border: 1px dashed var(--gold-soft); background: rgba(174,139,68,.06);
-      display: flex; align-items: center; justify-content: center; text-align: center;
-      padding: 6px; color: var(--gold-soft); font-size: 12px; font-weight: 600; line-height: 1.3;
-    }
-    .foto img { width: 100%; height: 100%; object-fit: cover; }
-    .foto:has(img) { border: 0; padding: 0; }
-    .caso { padding: 12px 0 12px 14px; border-left: 3px solid var(--gold); margin-top: 12px; }
+    .resp p + p { margin-top: 8px; }
+    .resp ul { margin: 0 0 0 20px; display: grid; gap: 6px; }
 
-    footer { padding: 26px 0 10px; color: var(--ink-mute); font-size: 13px; text-align: center; }
-    footer p { max-width: 760px; margin: 0 auto 8px; }
+    footer { padding: 22px 0 8px; color: var(--ink-mute); font-size: 12px; text-align: center; }
 
-    /* ---------- Barra fixa do grupo (celular) ---------- */
-    .barra {
+    /* ---------- Abas fixas (celular) ---------- */
+    .abas {
       position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
-      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
-      background: rgba(1,4,15,.96); border-top: 1px solid var(--line);
+      display: flex; background: rgba(1,3,12,.97); border-top: 1px solid var(--line);
+      padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
     }
-    .barra .btn { width: 100%; min-height: 54px; font-size: 17px; }
+    .aba {
+      flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px;
+      min-height: 58px; padding: 6px 2px; background: none; border: 0; cursor: pointer; text-decoration: none;
+      font-size: 12px; font-weight: 500; color: var(--ink-soft);
+    }
+    .aba svg { width: 26px; height: 26px; }
+    .aba.ativa { color: #fff; }
+    .aba.wa { color: #fff; }
+    .aba.wa svg { color: var(--wa); }
 
     /* ---------- Tela do vídeo ---------- */
     .modal { position: fixed; inset: 0; z-index: 50; display: none; flex-direction: column; background: #000; overflow-y: auto; }
     .modal.aberto { display: flex; }
-    .modal-topo { display: flex; align-items: center; gap: 12px; padding: 12px 14px; }
-    .modal-topo h3 { flex: 1; min-width: 0; font-size: 16px; font-weight: 600; }
+    .modal-topo { display: flex; align-items: center; gap: 12px; padding: 10px 14px; }
+    .modal-topo h3 { flex: 1; min-width: 0; font-size: 15px; font-weight: 600; }
     .modal-video { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #05070f; max-height: 78vh; margin: 0 auto; }
     .modal-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
     .modal-video .aviso { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 24px; color: var(--gold-soft); font-weight: 600; }
-    .modal-pe { padding: 16px 14px 24px; display: grid; gap: 10px; width: 100%; max-width: 760px; margin: 0 auto; }
+    .modal-pe { padding: 14px; display: grid; gap: 12px; width: 100%; max-width: 760px; margin: 0 auto; }
     .modal-pe p { color: var(--ink-soft); font-size: 15px; }
+    .modal-pe .btn { min-height: 54px; font-size: 17px; }
 
     @media (min-width: 760px) {
-      body { padding-bottom: 0; font-size: 18px; }
+      body { padding-bottom: 0; font-size: 17px; }
+      body::before { height: 900px; }
       .wrap { padding: 0 40px; }
-      .barra { display: none; }
+      .abas { display: none; }
+      .topbar .wrap { min-height: 76px; }
+      .topbar img { height: 46px; }
       .topbar .btn { display: inline-flex; }
-      .topbar img { height: 48px; }
-      .hero { min-height: min(78vh, 720px); display: flex; align-items: flex-end; }
-      .hero-photo { left: 38%; }
-      .hero-photo::after {
-        background:
-          linear-gradient(90deg, var(--bg) 0%, rgba(1,4,15,.75) 22%, rgba(1,4,15,0) 60%),
-          linear-gradient(180deg, rgba(1,4,15,.4) 0%, rgba(1,4,15,0) 25%, rgba(1,4,15,0) 62%, var(--bg) 100%);
+      .topbar .selo { margin-left: auto; margin-right: 18px; font-size: 14px; }
+      .cartaz {
+        aspect-ratio: auto; min-height: 460px; align-items: flex-start; justify-content: center;
+        padding: 44px 48px; text-align: left; background-position: 50% 30%;
       }
-      .hero-body { padding: 130px 0 40px; text-align: left; width: 100%; }
-      .hero-col { max-width: 620px; }
-      .quando { font-size: 19px; }
-      .acoes { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 6px; }
-      .hero .btn-play { width: auto; min-width: 240px; }
-      .atalhos { margin-top: 0; gap: 10px; }
-      .atalho { flex: none; max-width: none; flex-direction: row; gap: 10px; min-height: 58px; padding: 14px 20px; font-size: 16px; font-weight: 600; background: rgba(255,255,255,.14); }
-      .atalho:hover { background: rgba(255,255,255,.22); }
-      .atalho svg { width: 22px; height: 22px; }
-      .atalho.wa-top { display: none; } /* no computador o grupo já está no topo */
-
-      .fila h2, .mais h2 { font-size: 26px; }
-      .eps { grid-template-columns: repeat(4, 1fr); gap: 14px; }
-      .ep { display: block; padding: 0; border: 0; border-radius: var(--radius); }
-      .ep:hover .capa img { transform: scale(1.06); }
-      .ep:hover .capa.c3 img { transform: scaleX(-1) scale(1.06); }
+      .cartaz::before {
+        background:
+          radial-gradient(40% 70% at 22% 40%, rgba(201,163,90,.42), rgba(201,163,90,0) 72%),
+          linear-gradient(90deg, rgba(2,9,43,.9) 0%, rgba(2,9,43,.6) 55%, rgba(2,9,43,.35) 100%);
+      }
+      .cartaz .arte { width: 440px; margin: 0 0 26px; }
+      .quando { font-size: 19px; margin-bottom: 20px; }
+      .acoes { width: auto; }
+      .acoes .btn { flex: none; min-height: 56px; padding: 12px 30px; font-size: 18px; }
+      .btn.so-pc { display: inline-flex; }
+      .acoes .js-grupo { display: none; } /* no computador o grupo fica no topo */
+      .fila h2, .mais h2 { font-size: 24px; }
+      .trilho { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; overflow: visible; }
+      .ep { max-width: none; }
       .ep:hover .capa { outline: 2px solid #fff; }
-      .capa .num { font-size: 64px; left: 10px; }
-      .capa .play { width: 58px; height: 58px; opacity: 0; transition: opacity .2s ease; }
-      .capa .play svg { width: 24px; height: 24px; }
-      .ep:hover .play, .ep:focus-visible .play { opacity: 1; }
-      .ep-meta { padding: 12px 2px 0; }
-      .ep-desc { padding: 4px 2px 0; }
-      .familia { display: flex; align-items: center; justify-content: space-between; gap: 28px; padding: 30px 34px; margin-top: 34px; }
-      .familia h2 { font-size: 28px; }
-      .familia p { margin-bottom: 0; }
-      .familia .btn { width: auto; flex: none; }
-      .mais { padding-top: 44px; }
-      .fotos { max-width: 720px; }
-      .modal-topo { padding: 16px 40px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      .btn, .capa img, .capa .play { transition: none; }
+      .capa .num { font-size: 96px; }
+      .ep-tit { font-size: 17px; }
+      .familia { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 22px 28px; margin-top: 30px; }
+      .familia h2 { font-size: 22px; margin: 0; }
+      .familia .btn { width: auto; }
+      .mais { padding-top: 40px; }
+      .modal-topo { padding: 14px 40px; }
     }
   </style>
 </head>
@@ -295,35 +269,29 @@
 
   <header class="topbar">
     <div class="wrap">
-      <img src="../assets/logo-workshop-600.webp" alt="Workshop Arquitetura do Legado" width="600" height="225">
-      <a class="btn btn-wa btn-sm js-grupo" data-local="topo" href="https://chat.whatsapp.com/HBlkd53hgfTDhgcqObq6vs" rel="noopener"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.1.6 4.2 1.6 6L4 29l8.2-1.6c1.8.9 3.7 1.4 5.8 1.4 6.6 0 12-5.4 12-12S22.6 3 16 3zm0 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-4.9 1 1-4.8-.2-.4c-1-1.6-1.5-3.4-1.5-5.3C5 9.5 9.9 4.6 16 4.6S27 9.5 27 15.6 22.1 24.8 16 24.8zm5.6-6.8c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-1.8-.9-3-1.6-4.2-3.6-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5 0-.2-.7-1.7-1-2.3-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.3 5.2 4.6 2 .8 2.7.9 3.7.8.6-.1 1.8-.7 2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.2-.6-.4z"/></svg> Entrar no grupo</a>
+      <img src="../assets/logo-workshop-600.webp" alt="" width="600" height="225">
+      <span class="selo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+        Vaga confirmada
+      </span>
+      <a class="btn btn-wa js-grupo" data-local="topo" href="https://chat.whatsapp.com/HBlkd53hgfTDhgcqObq6vs" rel="noopener"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.1.6 4.2 1.6 6L4 29l8.2-1.6c1.8.9 3.7 1.4 5.8 1.4 6.6 0 12-5.4 12-12S22.6 3 16 3zm0 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-4.9 1 1-4.8-.2-.4c-1-1.6-1.5-3.4-1.5-5.3C5 9.5 9.9 4.6 16 4.6S27 9.5 27 15.6 22.1 24.8 16 24.8zm5.6-6.8c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-1.8-.9-3-1.6-4.2-3.6-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5 0-.2-.7-1.7-1-2.3-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.3 5.2 4.6 2 .8 2.7.9 3.7.8.6-.1 1.8-.7 2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.2-.6-.4z"/></svg> Entrar no grupo</a>
     </div>
   </header>
 
   <main>
   <!-- ============================================================
-       DESTAQUE: vaga confirmada + botão que começa a assistir
+       CARTAZ: data do workshop + botão que começa a assistir
        ============================================================ -->
-  <section class="hero">
-    <div class="hero-photo"><img src="../assets/luiz-retrato.jpg" alt="Dr. Luiz Garcez" width="1066" height="1600" fetchpriority="high"></div>
-    <div class="hero-body">
-      <div class="wrap"><div class="hero-col">
-        <div class="selo">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
-          Sua vaga está confirmada
-        </div>
-        <h1>Workshop <span class="accent">Arquitetura do Legado</span></h1>
-        <p class="quando"><span id="evData"><span class="pend">[INSERIR: data]</span></span><span class="sep">•</span><span id="evHora"><span class="pend">[INSERIR: horário]</span></span></p>
-        <p class="hero-sub">Online, ao vivo e gratuito. Antes do dia, assista às 3 aulas de preparação.</p>
-        <div class="acoes">
-          <button type="button" class="btn btn-play js-video" data-i="0"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg> Começar a assistir</button>
-          <div class="atalhos">
-            <button type="button" class="atalho" id="btnAgenda" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg><span>Salvar na agenda</span></button>
-            <a class="atalho wa wa-top js-grupo" data-local="destaque" href="https://chat.whatsapp.com/HBlkd53hgfTDhgcqObq6vs" rel="noopener"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.1.6 4.2 1.6 6L4 29l8.2-1.6c1.8.9 3.7 1.4 5.8 1.4 6.6 0 12-5.4 12-12S22.6 3 16 3zm0 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-4.9 1 1-4.8-.2-.4c-1-1.6-1.5-3.4-1.5-5.3C5 9.5 9.9 4.6 16 4.6S27 9.5 27 15.6 22.1 24.8 16 24.8zm5.6-6.8c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-1.8-.9-3-1.6-4.2-3.6-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5 0-.2-.7-1.7-1-2.3-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.3 5.2 4.6 2 .8 2.7.9 3.7.8.6-.1 1.8-.7 2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.2-.6-.4z"/></svg><span>Entrar no grupo</span></a>
-            <a class="atalho js-familia" data-local="destaque" href="https://wa.me/?text=" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17.5" cy="9" r="2.4"/><path d="M17 14.2c2.7.2 4.5 2.2 4.5 5"/></svg><span>Enviar à família</span></a>
-          </div>
-        </div>
-      </div></div>
+  <section class="wrap">
+    <div class="cartaz">
+      <h1>Workshop Arquitetura do Legado: sua vaga está confirmada</h1>
+      <img class="arte" src="../assets/logo-workshop-3d.png" alt="Workshop Arquitetura do Legado" width="1200" height="505" fetchpriority="high">
+      <p class="quando"><span id="evData"><span class="pend">[INSERIR: data]</span></span><span class="sep">•</span><span id="evHora"><span class="pend">[horário]</span></span><span class="sep">•</span>Ao vivo</p>
+      <div class="acoes">
+        <button type="button" class="btn btn-play js-video" data-i="0"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg> Assistir</button>
+        <button type="button" class="btn btn-cinza js-agenda so-pc" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg> Salvar na agenda</button>
+        <a class="btn btn-cinza js-grupo" data-local="cartaz" href="https://chat.whatsapp.com/HBlkd53hgfTDhgcqObq6vs" rel="noopener"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.1.6 4.2 1.6 6L4 29l8.2-1.6c1.8.9 3.7 1.4 5.8 1.4 6.6 0 12-5.4 12-12S22.6 3 16 3zm0 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-4.9 1 1-4.8-.2-.4c-1-1.6-1.5-3.4-1.5-5.3C5 9.5 9.9 4.6 16 4.6S27 9.5 27 15.6 22.1 24.8 16 24.8zm5.6-6.8c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-1.8-.9-3-1.6-4.2-3.6-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5 0-.2-.7-1.7-1-2.3-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.3 5.2 4.6 2 .8 2.7.9 3.7.8.6-.1 1.8-.7 2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.2-.6-.4z"/></svg> Grupo</a>
+      </div>
     </div>
   </section>
 
@@ -334,58 +302,42 @@
   <section class="fila" id="aulas">
     <div class="wrap">
       <h2>Aulas liberadas</h2>
-      <p class="fila-sub">Toque em uma aula para assistir.</p>
-      <div class="eps">
+      <div class="trilho">
 
-        <button type="button" class="ep js-video" data-i="0" data-video="boasvindas" data-titulo="Comece aqui: recado do Dr. Luiz Garcez">
-          <div class="capa c2"><img src="../assets/luiz-corpo.jpg" alt="" loading="lazy"><span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span></div>
-          <div class="ep-meta">
-            <div class="ep-tag">Comece aqui</div>
-            <div class="ep-tit">Recado do Dr. Luiz Garcez</div>
-            <div class="ep-dur"><span class="pend">[INSERIR: duração]</span></div>
-          </div>
-          <p class="ep-desc">Quem ele é, o que você vai entender no dia e por que assistir às aulas antes.</p>
+        <button type="button" class="ep js-video" data-i="0" data-video="boasvindas" data-rotulo="Recado" data-titulo="Recado do Dr. Luiz Garcez"
+                data-desc="Quem ele é, o que você vai entender no dia e por que assistir às aulas antes.">
+          <div class="capa c2"><img src="../assets/luiz-corpo-cut-600.webp" alt=""><span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span><span class="chip">Comece aqui</span></div>
+          <div class="ep-tit">Recado do Dr. Luiz Garcez</div>
+          <div class="ep-dur"><span class="pend">[duração]</span></div>
         </button>
 
-        <button type="button" class="ep js-video" data-i="1" data-video="aula1" data-titulo="Aula 1: O imposto sobre os seus aluguéis">
-          <div class="capa c1"><img src="../assets/luiz-retrato.jpg" alt="" loading="lazy"><span class="num">1</span><span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span></div>
-          <div class="ep-meta">
-            <div class="ep-tag">Aula 1</div>
-            <div class="ep-tit">O imposto sobre os seus aluguéis</div>
-            <div class="ep-dur"><span class="pend">[INSERIR: duração]</span></div>
-          </div>
-          <p class="ep-desc">Como pagar menos imposto sobre os aluguéis, dentro da lei, com a Reforma Tributária chegando?</p>
+        <button type="button" class="ep js-video" data-i="1" data-video="aula1" data-rotulo="Aula 1" data-titulo="Aula 1: O imposto sobre os seus aluguéis"
+                data-desc="Como pagar menos imposto sobre os aluguéis, dentro da lei, com a Reforma Tributária chegando?">
+          <div class="capa"><img src="../assets/luiz-retrato-cut-600.webp" alt=""><span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span><span class="num">1</span></div>
+          <div class="ep-tit">O imposto sobre os seus aluguéis</div>
+          <div class="ep-dur"><span class="pend">[duração]</span></div>
         </button>
 
-        <button type="button" class="ep js-video" data-i="2" data-video="aula2" data-titulo="Aula 2: O imposto sobre o seu patrimônio">
-          <div class="capa c2"><img src="../assets/luiz-corpo.jpg" alt="" loading="lazy"><span class="num">2</span><span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span></div>
-          <div class="ep-meta">
-            <div class="ep-tag">Aula 2</div>
-            <div class="ep-tit">O imposto sobre o seu patrimônio</div>
-            <div class="ep-dur"><span class="pend">[INSERIR: duração]</span></div>
-          </div>
-          <p class="ep-desc">O que muda no imposto do patrimônio com a virada do ano e o que dá para organizar antes?</p>
+        <button type="button" class="ep js-video" data-i="2" data-video="aula2" data-rotulo="Aula 2" data-titulo="Aula 2: O imposto sobre o seu patrimônio"
+                data-desc="O que muda no imposto do patrimônio com a virada do ano e o que dá para organizar antes?">
+          <div class="capa c2"><img src="../assets/luiz-corpo-cut-600.webp" alt=""><span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span><span class="num">2</span></div>
+          <div class="ep-tit">O imposto sobre o seu patrimônio</div>
+          <div class="ep-dur"><span class="pend">[duração]</span></div>
         </button>
 
-        <button type="button" class="ep js-video" data-i="3" data-video="aula3" data-titulo="Aula 3: A herança dos seus filhos">
-          <div class="capa c3"><img src="../assets/luiz-retrato.jpg" alt="" loading="lazy"><span class="num">3</span><span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span></div>
-          <div class="ep-meta">
-            <div class="ep-tag">Aula 3</div>
-            <div class="ep-tit">A herança dos seus filhos</div>
-            <div class="ep-dur"><span class="pend">[INSERIR: duração]</span></div>
-          </div>
-          <p class="ep-desc">Como proteger e transferir o patrimônio para os filhos sem depender de inventário?</p>
+        <button type="button" class="ep js-video" data-i="3" data-video="aula3" data-rotulo="Aula 3" data-titulo="Aula 3: A herança dos seus filhos"
+                data-desc="Como proteger e transferir o patrimônio para os filhos sem depender de inventário?">
+          <div class="capa"><img src="../assets/luiz-retrato-cut-600.webp" alt=""><span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span><span class="num">3</span></div>
+          <div class="ep-tit">A herança dos seus filhos</div>
+          <div class="ep-dur"><span class="pend">[duração]</span></div>
         </button>
 
       </div>
 
       <!-- CONVITE À FAMÍLIA -->
       <div class="familia" id="familia">
-        <div>
-          <h2>Assista com seu <span class="accent">cônjuge e seus filhos</span></h2>
-          <p>Essa decisão envolve todos, e é mais fácil conversar quando todos ouviram a mesma explicação.</p>
-        </div>
-        <a class="btn btn-wa js-familia" data-local="bloco" href="https://wa.me/?text=" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.1.6 4.2 1.6 6L4 29l8.2-1.6c1.8.9 3.7 1.4 5.8 1.4 6.6 0 12-5.4 12-12S22.6 3 16 3zm0 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-4.9 1 1-4.8-.2-.4c-1-1.6-1.5-3.4-1.5-5.3C5 9.5 9.9 4.6 16 4.6S27 9.5 27 15.6 22.1 24.8 16 24.8zm5.6-6.8c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-1.8-.9-3-1.6-4.2-3.6-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5 0-.2-.7-1.7-1-2.3-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.3 5.2 4.6 2 .8 2.7.9 3.7.8.6-.1 1.8-.7 2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.2-.6-.4z"/></svg> Enviar para a minha família</a>
+        <h2>Assista com seu <span class="accent">cônjuge e seus filhos</span></h2>
+        <a class="btn btn-wa js-familia" data-local="bloco" href="https://wa.me/?text=" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.1.6 4.2 1.6 6L4 29l8.2-1.6c1.8.9 3.7 1.4 5.8 1.4 6.6 0 12-5.4 12-12S22.6 3 16 3zm0 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-4.9 1 1-4.8-.2-.4c-1-1.6-1.5-3.4-1.5-5.3C5 9.5 9.9 4.6 16 4.6S27 9.5 27 15.6 22.1 24.8 16 24.8zm5.6-6.8c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-1.8-.9-3-1.6-4.2-3.6-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5 0-.2-.7-1.7-1-2.3-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.3 5.2 4.6 2 .8 2.7.9 3.7.8.6-.1 1.8-.7 2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.2-.6-.4z"/></svg> Enviar para a família</a>
       </div>
     </div>
   </section>
@@ -397,62 +349,39 @@
     <div class="wrap">
       <h2>Mais informações</h2>
 
-      <details open>
-        <summary>O que o Dr. Luiz vai mostrar ao vivo</summary>
+      <details>
+        <summary>O que será mostrado ao vivo</summary>
         <div class="resp">
-          <p>Enquanto a família não escolhe as regras, <strong>valem as regras da lei</strong>. Elas definem quem recebe, em que proporção e quanto se paga de imposto, sem saber qual filho toca a empresa ou qual imóvel sustenta a casa.</p>
-          <p>Por isso, <span class="js-dia">no dia do workshop</span>, o advogado Luiz Garcez vai mostrar:</p>
-          <ul class="lista">
-            <li>o que costuma travar a transferência de imóveis e empresas entre gerações</li>
-            <li>quando a doação ou o testamento resolvem, e quando criam um problema novo</li>
-            <li>o que a Reforma Tributária muda para quem tem patrimônio em família</li>
-            <li>por onde começar, mesmo que nada esteja organizado hoje</li>
+          <ul>
+            <li>O que costuma travar a transferência de imóveis e empresas entre gerações.</li>
+            <li>Quando a doação ou o testamento resolvem, e quando criam um problema novo.</li>
+            <li>O que a Reforma Tributária muda para quem tem patrimônio em família.</li>
+            <li>Por onde começar, mesmo que nada esteja organizado hoje.</li>
           </ul>
         </div>
       </details>
 
       <details>
-        <summary>Quem é o Dr. Luiz e onde fica o escritório?</summary>
+        <summary>Quem é o Dr. Luiz Garcez</summary>
         <div class="resp">
-          <p><strong>Dr. Luiz Garcez</strong> é advogado, especialista em Planejamento Patrimonial e Holding Familiar, e fundador da <strong>Garcez Consultoria</strong>, com sede física em Criciúma, Santa Catarina. Se quiser conhecer o escritório pessoalmente, as portas estão abertas.</p>
-          <!-- Fotos: trocar o texto de cada .foto por <img src="../assets/ARQUIVO.jpg" alt="..."> -->
-          <div class="fotos">
-            <div class="foto">[INSERIR: foto do escritório]</div>
-            <div class="foto">[INSERIR: foto da equipe]</div>
-            <div class="foto">[INSERIR: foto do Dr. Luiz atendendo]</div>
-          </div>
+          <p>Advogado, especialista em Planejamento Patrimonial e Holding Familiar, fundador da <strong>Garcez Consultoria</strong>, com sede física em Criciúma, Santa Catarina.</p>
           <p><strong>Registro:</strong> <span class="pend">[INSERIR: OAB/SC nº]</span></p>
           <p><strong>Endereço:</strong> <span class="pend">[INSERIR: rua, número, bairro]</span>, Criciúma, SC</p>
-          <p><a class="btn btn-ghost btn-sm" id="btnMapa" href="#" target="_blank" rel="noopener" hidden>Ver no mapa</a></p>
-        </div>
-      </details>
-
-      <details>
-        <summary>Casos de famílias atendidas</summary>
-        <div class="resp">
-          <p>Os nomes foram retirados para preservar as famílias.</p>
-          <!-- Só publicar com casos reais. -->
-          <div class="caso"><p><strong>A situação:</strong> <span class="pend">[INSERIR: caso real 1, situação da família]</span></p><p><strong>O que foi organizado:</strong> <span class="pend">[INSERIR: caso real 1]</span></p></div>
-          <div class="caso"><p><strong>A situação:</strong> <span class="pend">[INSERIR: caso real 2, situação da família]</span></p><p><strong>O que foi organizado:</strong> <span class="pend">[INSERIR: caso real 2]</span></p></div>
-          <div class="caso"><p><strong>A situação:</strong> <span class="pend">[INSERIR: caso real 3, situação da família]</span></p><p><strong>O que foi organizado:</strong> <span class="pend">[INSERIR: caso real 3]</span></p></div>
+          <p><a class="btn btn-cinza" id="btnMapa" href="#" target="_blank" rel="noopener" hidden>Ver no mapa</a></p>
         </div>
       </details>
 
       <details>
         <summary>É gratuito?</summary>
-        <div class="resp"><p>Sim. As aulas desta página e o workshop ao vivo são <strong>gratuitos</strong>.</p></div>
+        <div class="resp"><p>Sim. As aulas desta página e o workshop ao vivo são gratuitos.</p></div>
       </details>
       <details>
         <summary>Preciso ter holding?</summary>
-        <div class="resp"><p><strong>Não.</strong> O workshop é justamente para quem ainda tem o patrimônio no próprio nome (no CPF) e quer entender as opções. No dia você vai ver quando a holding faz sentido e quando não faz.</p></div>
-      </details>
-      <details>
-        <summary>Serve para o meu patrimônio?</summary>
-        <div class="resp"><p>O conteúdo foi pensado para famílias que têm imóveis, empresa ou terras e querem decidir como esse patrimônio chega aos filhos. Assistindo às aulas, você consegue avaliar se faz sentido para o seu caso.</p></div>
+        <div class="resp"><p>Não. O workshop é para quem ainda tem o patrimônio no próprio nome e quer entender as opções.</p></div>
       </details>
       <details>
         <summary>Vai ter gravação?</summary>
-        <div class="resp"><p>O workshop é <strong>ao vivo e não fica gravado</strong>. O link é enviado no grupo do WhatsApp, pouco antes do início. As aulas de preparação ficam disponíveis nesta página.</p></div>
+        <div class="resp"><p>O workshop é ao vivo e não fica gravado. O link é enviado no grupo do WhatsApp, pouco antes do início.</p></div>
       </details>
     </div>
   </section>
@@ -460,20 +389,25 @@
 
   <footer>
     <div class="wrap">
-      <p>Conteúdo informativo e educativo. Não substitui a análise individual do seu caso por um advogado, e resultados dependem da situação de cada família.</p>
-      <p>Este site não é afiliado ao Facebook, à Meta ou ao Google. ©2026 Luiz Garcez. Todos os direitos reservados.</p>
+      <p>Conteúdo informativo, não substitui a análise individual do seu caso. Este site não é afiliado à Meta ou ao Google. ©2026 Luiz Garcez.</p>
     </div>
   </footer>
 
-  <!-- Barra fixa no celular: ação principal -->
-  <div class="barra">
-    <a class="btn btn-wa js-grupo" data-local="barra" href="https://chat.whatsapp.com/HBlkd53hgfTDhgcqObq6vs" rel="noopener"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.1.6 4.2 1.6 6L4 29l8.2-1.6c1.8.9 3.7 1.4 5.8 1.4 6.6 0 12-5.4 12-12S22.6 3 16 3zm0 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-4.9 1 1-4.8-.2-.4c-1-1.6-1.5-3.4-1.5-5.3C5 9.5 9.9 4.6 16 4.6S27 9.5 27 15.6 22.1 24.8 16 24.8zm5.6-6.8c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-1.8-.9-3-1.6-4.2-3.6-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5 0-.2-.7-1.7-1-2.3-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.3 5.2 4.6 2 .8 2.7.9 3.7.8.6-.1 1.8-.7 2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.2-.6-.4z"/></svg> Entrar no grupo do WhatsApp</a>
-  </div>
+  <!-- Abas fixas no celular -->
+  <nav class="abas" aria-label="Atalhos">
+    <a class="aba ativa" href="#aulas">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v10a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 15.5zM10 7.6v5.8l5-2.9zM7 19h10v1.6H7z"/></svg>
+      Aulas
+    </a>
+    <a class="aba wa js-grupo" data-local="abas" href="https://chat.whatsapp.com/HBlkd53hgfTDhgcqObq6vs" rel="noopener"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.1.6 4.2 1.6 6L4 29l8.2-1.6c1.8.9 3.7 1.4 5.8 1.4 6.6 0 12-5.4 12-12S22.6 3 16 3zm0 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-4.9 1 1-4.8-.2-.4c-1-1.6-1.5-3.4-1.5-5.3C5 9.5 9.9 4.6 16 4.6S27 9.5 27 15.6 22.1 24.8 16 24.8zm5.6-6.8c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-1.8-.9-3-1.6-4.2-3.6-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5 0-.2-.7-1.7-1-2.3-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.3 5.2 4.6 2 .8 2.7.9 3.7.8.6-.1 1.8-.7 2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.2-.6-.4z"/></svg>Grupo</a>
+    <button type="button" class="aba js-agenda" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>Agenda</button>
+    <a class="aba js-familia" data-local="abas" href="https://wa.me/?text=" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17.5" cy="9" r="2.4"/><path d="M17 14.2c2.7.2 4.5 2.2 4.5 5"/></svg>Família</a>
+  </nav>
 
   <!-- Tela do vídeo -->
   <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTit">
     <div class="modal-topo">
-      <button type="button" class="btn btn-ghost btn-sm" id="modalFechar">← Voltar</button>
+      <button type="button" class="btn btn-cinza" id="modalFechar">← Voltar</button>
       <h3 id="modalTit"></h3>
     </div>
     <div class="modal-video" id="modalVideo"></div>
@@ -518,17 +452,16 @@
       var sem = meioDia.toLocaleDateString('pt-BR', Object.assign({ weekday: 'long' }, tz));
       var dia = meioDia.toLocaleDateString('pt-BR', Object.assign({ day: 'numeric', month: 'long' }, tz));
       document.getElementById('evData').textContent = sem.charAt(0).toUpperCase() + sem.slice(1) + ', ' + dia;
-      document.querySelectorAll('.js-dia').forEach(function (el) { el.textContent = 'no ' + sem + ', ' + dia; });
     }
     var inicio = temData && temHora ? new Date(cfg.EVENT_DATE + 'T' + cfg.EVENT_TIME + ':00-03:00') : null;
     if (inicio && !isNaN(inicio)) {
-      document.getElementById('evHora').textContent = 'às ' + cfg.EVENT_TIME;
+      document.getElementById('evHora').textContent = cfg.EVENT_TIME;
 
       var fim = new Date(inicio.getTime() + cfg.EVENT_DURATION_MIN * 60000);
       var utc = function (d) { return d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, ''); };
       var titulo = 'Workshop Arquitetura do Legado, com o Dr. Luiz Garcez';
       var desc = 'Aula ao vivo e gratuita. O link de acesso é enviado no grupo do WhatsApp: ' + cfg.GROUP_URL;
-      var btnAgenda = document.getElementById('btnAgenda');
+      document.querySelectorAll('.js-agenda').forEach(function (btnAgenda) {
       btnAgenda.hidden = false;
       btnAgenda.addEventListener('click', function () {
         track('AddToCalendar');
@@ -553,6 +486,7 @@
         link.download = 'workshop-arquitetura-do-legado.ics';
         document.body.appendChild(link); link.click(); link.remove();
       });
+      });
     } else {
       console.warn('[aulas] EVENT_DATE/EVENT_TIME ainda não configurados.');
     }
@@ -575,7 +509,7 @@
       var ep = eps[i], chave = ep.dataset.video, id = cfg.VIDEOS[chave], titulo = ep.dataset.titulo;
       track('VideoPlay', { video: chave });
       document.getElementById('modalTit').textContent = titulo;
-      document.getElementById('modalDesc').textContent = ep.querySelector('.ep-desc').textContent;
+      document.getElementById('modalDesc').textContent = ep.dataset.desc;
       modalVideo.textContent = '';
       if (id) {
         var f = document.createElement('iframe');
@@ -593,7 +527,7 @@
       var temProx = i < eps.length - 1;
       prox.hidden = !temProx;
       document.getElementById('modalGrupo').hidden = temProx;
-      if (temProx) document.getElementById('modalProxTxt').textContent = 'Próxima: ' + eps[i + 1].querySelector('.ep-tag').textContent.replace('Comece aqui', 'Recado');
+      if (temProx) document.getElementById('modalProxTxt').textContent = 'Próxima: ' + eps[i + 1].dataset.rotulo;
       modal.scrollTop = 0;
     }
     function fechar() {
