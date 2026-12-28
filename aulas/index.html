@@ -21,8 +21,10 @@
   window.MPP_CONFIG = {
     PAGE_ID: 'mpp-aulas',
 
-    // Data e hora do workshop ao vivo, no horário de Brasília. Ex.: '2027-01-17T19:30:00-03:00'
-    EVENT_START: '',
+    // Workshop ao vivo, no horário de Brasília. Enquanto EVENT_TIME estiver vazio, a página mostra
+    // [INSERIR: horário] e o botão "Salvar na agenda" fica escondido.
+    EVENT_DATE: '2027-01-10',   // domingo, 10 de janeiro
+    EVENT_TIME: '',             // ex.: '19:30'
     EVENT_DURATION_MIN: 120,
 
     // Grupo do WhatsApp (mesmo link da página de obrigado; pode ser o redirect do XPzap).
@@ -38,7 +40,7 @@
 
     // Link que a pessoa envia para a família e a mensagem que vai junto.
     SHARE_URL: 'https://lp.luizgarcez.com.br/aulas/',
-    SHARE_TEXT: 'Garanti minha vaga no Workshop Arquitetura do Legado, do Dr. Luiz Garcez, sobre como organizar a sucessão do patrimônio da família. Gostaria que você assistisse comigo. As aulas de preparação estão aqui:',
+    SHARE_TEXT: 'Garanti minha vaga no Workshop Arquitetura do Legado, do advogado Luiz Garcez, sobre como o patrimônio da família chega aos filhos. Essa decisão envolve todos nós, e queria que você assistisse comigo. As aulas de preparação estão aqui:',
 
     // Link do escritório no Google Maps (vazio = botão escondido).
     MAPS_URL: ''
@@ -203,6 +205,9 @@
     .resp { padding: 0 2px 20px; color: var(--ink-soft); font-size: 16px; max-width: 820px; }
     .resp strong { color: var(--ink); }
     .resp p + p { margin-top: 10px; }
+    .lista { list-style: none; margin-top: 12px; display: grid; gap: 10px; }
+    .lista li { position: relative; padding-left: 26px; color: var(--ink); }
+    .lista li::before { content: ''; position: absolute; left: 4px; top: .55em; width: 9px; height: 9px; border-radius: 50%; background: var(--gold-soft); }
     .fotos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 14px 0; }
     .foto {
       aspect-ratio: 4 / 3; border-radius: 8px; overflow: hidden;
@@ -308,8 +313,8 @@
           Sua vaga está confirmada
         </div>
         <h1>Workshop <span class="accent">Arquitetura do Legado</span></h1>
-        <p class="quando">Ao vivo: <span id="evData"><span class="pend">[INSERIR: data]</span></span><span class="sep">•</span><span id="evHora"><span class="pend">[INSERIR: horário]</span></span></p>
-        <p class="hero-sub">Antes do dia, assista às 3 aulas de preparação.</p>
+        <p class="quando"><span id="evData"><span class="pend">[INSERIR: data]</span></span><span class="sep">•</span><span id="evHora"><span class="pend">[INSERIR: horário]</span></span></p>
+        <p class="hero-sub">Online, ao vivo e gratuito. Antes do dia, assista às 3 aulas de preparação.</p>
         <div class="acoes">
           <button type="button" class="btn btn-play js-video" data-i="0"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg> Começar a assistir</button>
           <div class="atalhos">
@@ -378,7 +383,7 @@
       <div class="familia" id="familia">
         <div>
           <h2>Assista com seu <span class="accent">cônjuge e seus filhos</span></h2>
-          <p>Quando a família ouve a mesma explicação, a conversa depois fica muito mais fácil.</p>
+          <p>Essa decisão envolve todos, e é mais fácil conversar quando todos ouviram a mesma explicação.</p>
         </div>
         <a class="btn btn-wa js-familia" data-local="bloco" href="https://wa.me/?text=" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.1.6 4.2 1.6 6L4 29l8.2-1.6c1.8.9 3.7 1.4 5.8 1.4 6.6 0 12-5.4 12-12S22.6 3 16 3zm0 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-4.9 1 1-4.8-.2-.4c-1-1.6-1.5-3.4-1.5-5.3C5 9.5 9.9 4.6 16 4.6S27 9.5 27 15.6 22.1 24.8 16 24.8zm5.6-6.8c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-1.8-.9-3-1.6-4.2-3.6-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5 0-.2-.7-1.7-1-2.3-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.3 5.2 4.6 2 .8 2.7.9 3.7.8.6-.1 1.8-.7 2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.2-.6-.4z"/></svg> Enviar para a minha família</a>
       </div>
@@ -391,6 +396,20 @@
   <section class="mais" id="mais">
     <div class="wrap">
       <h2>Mais informações</h2>
+
+      <details open>
+        <summary>O que o Dr. Luiz vai mostrar ao vivo</summary>
+        <div class="resp">
+          <p>Enquanto a família não escolhe as regras, <strong>valem as regras da lei</strong>. Elas definem quem recebe, em que proporção e quanto se paga de imposto, sem saber qual filho toca a empresa ou qual imóvel sustenta a casa.</p>
+          <p>Por isso, <span class="js-dia">no dia do workshop</span>, o advogado Luiz Garcez vai mostrar:</p>
+          <ul class="lista">
+            <li>o que costuma travar a transferência de imóveis e empresas entre gerações</li>
+            <li>quando a doação ou o testamento resolvem, e quando criam um problema novo</li>
+            <li>o que a Reforma Tributária muda para quem tem patrimônio em família</li>
+            <li>por onde começar, mesmo que nada esteja organizado hoje</li>
+          </ul>
+        </div>
+      </details>
 
       <details>
         <summary>Quem é o Dr. Luiz e onde fica o escritório?</summary>
@@ -429,7 +448,7 @@
       </details>
       <details>
         <summary>Serve para o meu patrimônio?</summary>
-        <div class="resp"><p>O conteúdo foi pensado para famílias que têm imóveis, empresa ou aplicações no nome de pessoa física e querem organizar a sucessão. Assistindo às aulas, você consegue avaliar se faz sentido para o seu caso.</p></div>
+        <div class="resp"><p>O conteúdo foi pensado para famílias que têm imóveis, empresa ou terras e querem decidir como esse patrimônio chega aos filhos. Assistindo às aulas, você consegue avaliar se faz sentido para o seu caso.</p></div>
       </details>
       <details>
         <summary>Vai ter gravação?</summary>
@@ -492,14 +511,18 @@
     });
 
     /* ---------- Data, horário e agenda ---------- */
-    var inicio = cfg.EVENT_START ? new Date(cfg.EVENT_START) : null;
+    var tz = { timeZone: 'America/Sao_Paulo' };
+    var temData = /^\d{4}-\d{2}-\d{2}$/.test(cfg.EVENT_DATE), temHora = /^\d{2}:\d{2}$/.test(cfg.EVENT_TIME);
+    if (temData) {
+      var meioDia = new Date(cfg.EVENT_DATE + 'T12:00:00-03:00');
+      var sem = meioDia.toLocaleDateString('pt-BR', Object.assign({ weekday: 'long' }, tz));
+      var dia = meioDia.toLocaleDateString('pt-BR', Object.assign({ day: 'numeric', month: 'long' }, tz));
+      document.getElementById('evData').textContent = sem.charAt(0).toUpperCase() + sem.slice(1) + ', ' + dia;
+      document.querySelectorAll('.js-dia').forEach(function (el) { el.textContent = 'no ' + sem + ', ' + dia; });
+    }
+    var inicio = temData && temHora ? new Date(cfg.EVENT_DATE + 'T' + cfg.EVENT_TIME + ':00-03:00') : null;
     if (inicio && !isNaN(inicio)) {
-      var tz = { timeZone: 'America/Sao_Paulo' };
-      var dia = inicio.toLocaleDateString('pt-BR', Object.assign({ day: 'numeric', month: 'long' }, tz));
-      var sem = inicio.toLocaleDateString('pt-BR', Object.assign({ weekday: 'long' }, tz));
-      var hora = inicio.toLocaleTimeString('pt-BR', Object.assign({ hour: '2-digit', minute: '2-digit' }, tz));
-      document.getElementById('evData').textContent = dia + ' (' + sem + ')';
-      document.getElementById('evHora').textContent = hora;
+      document.getElementById('evHora').textContent = 'às ' + cfg.EVENT_TIME;
 
       var fim = new Date(inicio.getTime() + cfg.EVENT_DURATION_MIN * 60000);
       var utc = function (d) { return d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, ''); };
@@ -531,7 +554,7 @@
         document.body.appendChild(link); link.click(); link.remove();
       });
     } else {
-      console.warn('[aulas] EVENT_START ainda não configurado.');
+      console.warn('[aulas] EVENT_DATE/EVENT_TIME ainda não configurados.');
     }
 
     /* ---------- Mapa ---------- */
