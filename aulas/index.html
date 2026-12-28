@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Aulas de preparação | Workshop Arquitetura do Legado</title>
+  <meta name="description" content="Sua vaga está confirmada. Assista às três aulas de preparação do Workshop Arquitetura do Legado, com o Dr. Luiz Garcez.">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/favicon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/favicon-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script>
+  /* ============================================================
+     CONFIG — único ponto de ajuste desta página
+     Tudo que está vazio ('') aparece na página como [INSERIR: ...]
+     ============================================================ */
+  window.MPP_CONFIG = {
+    PAGE_ID: 'mpp-aulas',
+
+    // Data e hora do workshop ao vivo, no horário de Brasília. Ex.: '2027-01-17T19:30:00-03:00'
+    EVENT_START: '',
+    EVENT_DURATION_MIN: 120,
+
+    // Grupo do WhatsApp (mesmo link da página de obrigado; pode ser o redirect do XPzap).
+    GROUP_URL: 'https://chat.whatsapp.com/HBlkd53hgfTDhgcqObq6vs',
+
+    // Vídeos: só o ID do YouTube (o trecho depois de "v=" ou de "youtu.be/").
+    VIDEOS: {
+      boasvindas: '',
+      aula1: '',
+      aula2: '',
+      aula3: ''
+    },
+
+    // Link que a pessoa envia para a família e a mensagem que vai junto.
+    SHARE_URL: 'https://lp.luizgarcez.com.br/aulas/',
+    SHARE_TEXT: 'Garanti minha vaga no Workshop Arquitetura do Legado, do Dr. Luiz Garcez, sobre como organizar a sucessão do patrimônio da família. Gostaria que você assistisse comigo. As aulas de preparação estão aqui:',
+
+    // Link do escritório no Google Maps (vazio = botão escondido).
+    MAPS_URL: ''
+  };
+  </script>
+
+  <!-- Meta Pixel (mesmo ID das capturas). Aqui só PageView: Lead e CompleteRegistration continuam na página de obrigado. -->
+  <script>
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+    document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1213118886545108');
+    fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1213118886545108&ev=PageView&noscript=1"/></noscript>
+
+  <style>
+    :root {
+      --gold: #ae8b44; --gold-soft: #c9a35a; --gold-deep: #8a6d2f;
+      --bg: #02092b; --bg-elev: #0a1338; --bg-deep: #010620;
+      --line: rgba(174,139,68,.22);
+      --ink: #fff; --ink-soft: #d3d6dd; --ink-mute: #9a9eaa;
+      --wa: #25d366; --wa-deep: #1da851;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Poppins', system-ui, sans-serif;
+      background: var(--bg); color: var(--ink);
+      font-size: 18px; line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; }
+    .wrap { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+    .accent { color: var(--gold-soft); }
+
+    /* ---------- Barra do topo ---------- */
+    .topbar {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(2,9,43,.92); backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar .wrap { display: flex; align-items: center; gap: 24px; min-height: 68px; }
+    .topbar img { height: 40px; width: auto; }
+    .topbar nav { display: none; gap: 26px; margin-left: 8px; }
+    .topbar nav a { text-decoration: none; font-size: 16px; font-weight: 500; color: var(--ink-soft); }
+    .topbar nav a:hover { color: var(--ink); }
+    .topbar .btn-sm { margin-left: auto; }
+
+    /* ---------- Botões ---------- */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      min-height: 60px; padding: 16px 26px; border-radius: 12px;
+      font: inherit; font-weight: 700; font-size: 18px; text-decoration: none;
+      border: 0; cursor: pointer; transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+    }
+    .btn svg { width: 24px; height: 24px; flex: none; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn:focus-visible, .aula:focus-visible, summary:focus-visible { outline: 3px solid var(--gold-soft); outline-offset: 3px; }
+    .btn-wa { background: linear-gradient(180deg, var(--wa), var(--wa-deep)); color: #fff; box-shadow: 0 10px 30px rgba(37,211,102,.28); }
+    .btn-gold { background: linear-gradient(180deg, var(--gold-soft), var(--gold)); color: #1a1405; box-shadow: 0 10px 30px rgba(174,139,68,.25); }
+    .btn-ghost { background: rgba(255,255,255,.08); color: #fff; border: 1px solid rgba(255,255,255,.35); }
+    .btn-ghost:hover { background: rgba(255,255,255,.14); }
+    .btn-sm { min-height: 46px; padding: 10px 16px; font-size: 15px; border-radius: 10px; }
+    .btn-sm svg { width: 20px; height: 20px; }
+    .btn[hidden] { display: none; }
+
+    /* ---------- 1. Confirmação (destaque) ---------- */
+    .hero { position: relative; overflow: hidden; background: var(--bg-deep); }
+    .hero-photo { position: relative; height: 62vw; max-height: 420px; }
+    .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; }
+    .hero-photo::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(1,6,32,.15) 0%, rgba(1,6,32,0) 40%, var(--bg-deep) 100%);
+    }
+    .hero-body { position: relative; padding: 0 0 48px; margin-top: -56px; }
+    .selo {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 9px 16px; border-radius: 999px;
+      background: rgba(37,211,102,.12); border: 1px solid rgba(37,211,102,.45);
+      color: #7ff0a8; font-size: 14px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    .selo svg { width: 18px; height: 18px; }
+    h1 { font-size: clamp(30px, 6.4vw, 54px); line-height: 1.12; font-weight: 800; letter-spacing: -.01em; margin-bottom: 20px; }
+    .quando { list-style: none; display: flex; flex-wrap: wrap; gap: 10px 14px; margin-bottom: 14px; }
+    .quando li {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 10px 16px; border-radius: 10px;
+      background: rgba(174,139,68,.1); border: 1px solid var(--line);
+      font-size: 19px; font-weight: 600;
+    }
+    .quando svg { width: 22px; height: 22px; color: var(--gold-soft); flex: none; }
+    .hero-sub { color: var(--ink-soft); max-width: 600px; margin-bottom: 26px; }
+    .acoes { display: flex; flex-direction: column; gap: 12px; }
+    .nota { margin-top: 14px; font-size: 15px; color: var(--ink-mute); }
+
+    /* ---------- Seções ---------- */
+    .sec { padding: 56px 0; }
+    .sec.alt { background: var(--bg-deep); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .rotulo { font-size: 14px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-soft); margin-bottom: 10px; }
+    h2 { font-size: clamp(26px, 4.6vw, 38px); line-height: 1.18; font-weight: 800; margin-bottom: 14px; }
+    .sec-sub { color: var(--ink-soft); max-width: 720px; margin-bottom: 30px; }
+
+    /* ---------- Pendências (somem quando o conteúdo real entra) ---------- */
+    .pend {
+      display: inline-block; padding: 2px 8px; border-radius: 6px;
+      border: 1px dashed var(--gold-soft); color: var(--gold-soft);
+      background: rgba(174,139,68,.08); font-size: .88em; font-weight: 600;
+    }
+
+    /* ---------- 2. Vídeo de boas-vindas ---------- */
+    .video-grid { display: grid; gap: 28px; align-items: center; }
+    .player {
+      position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden;
+      border-radius: var(--radius); border: 1px solid var(--line); background: #000;
+      display: block; padding: 0; cursor: pointer; color: #fff; font: inherit;
+    }
+    .player img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; opacity: .78; }
+    .player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .play {
+      position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%);
+      width: 84px; height: 84px; border-radius: 50%;
+      background: rgba(2,9,43,.72); border: 2px solid #fff;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .play svg { width: 34px; height: 34px; margin-left: 5px; }
+    .player .tempo { position: absolute; left: 14px; bottom: 14px; }
+    .tempo { padding: 5px 10px; border-radius: 6px; background: rgba(1,6,32,.85); font-size: 14px; font-weight: 600; }
+    .topicos { list-style: none; display: grid; gap: 14px; }
+    .topicos li { display: flex; gap: 14px; align-items: flex-start; }
+    .topicos .n {
+      flex: none; width: 34px; height: 34px; border-radius: 50%;
+      border: 1px solid var(--gold-soft); color: var(--gold-soft);
+      display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700;
+    }
+
+    /* ---------- 3. Aulas ---------- */
+    .aulas { display: grid; gap: 22px; }
+    .aula {
+      display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch;
+      width: 100%; text-align: left; padding: 0; cursor: pointer;
+      background: var(--bg-elev); color: inherit; font: inherit;
+      border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
+      transition: transform .18s ease, border-color .18s ease;
+    }
+    .aula:hover { transform: translateY(-4px); border-color: var(--gold-soft); }
+    .capa { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #050b26; }
+    .capa img { position: absolute; right: 0; top: 0; width: 62%; height: 100%; object-fit: cover; object-position: 50% 16%; }
+    .capa.c2 img { object-position: 50% 8%; }
+    .capa.c3 img { transform: scaleX(-1); }
+    .capa::before {
+      content: ''; position: absolute; inset: 0; z-index: 1;
+      background: linear-gradient(90deg, #050b26 34%, rgba(5,11,38,.75) 52%, rgba(5,11,38,0) 80%);
+    }
+    .capa-txt { position: absolute; z-index: 2; left: 16px; top: 14px; right: 46%; }
+    .capa-num {
+      display: inline-block; padding: 4px 12px; border-radius: 999px;
+      background: var(--gold); color: #1a1405; font-size: 13px; font-weight: 800; letter-spacing: .08em;
+      margin-bottom: 10px;
+    }
+    .capa-tit { font-size: clamp(17px, 4.6vw, 21px); line-height: 1.15; font-weight: 800; text-transform: uppercase; }
+    .capa .play { z-index: 3; width: 54px; height: 54px; left: 16px; top: auto; bottom: 14px; transform: none; }
+    .capa .play svg { width: 22px; height: 22px; margin-left: 4px; }
+    .capa .tempo { position: absolute; z-index: 3; right: 12px; bottom: 12px; }
+    .aula-info { padding: 18px 18px 22px; }
+    .liberada { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #7ff0a8; margin-bottom: 8px; }
+    .liberada::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: var(--wa); }
+    .aula-info h3 { font-size: 20px; line-height: 1.3; font-weight: 700; margin-bottom: 6px; }
+    .aula-info p { color: var(--ink-soft); font-size: 17px; }
+
+    /* ---------- 4. Família ---------- */
+    .familia {
+      border: 1px solid var(--gold); border-radius: 18px;
+      background: linear-gradient(135deg, rgba(174,139,68,.16), rgba(10,19,56,.6) 60%);
+      padding: 32px 22px;
+    }
+    .familia p { color: var(--ink-soft); max-width: 680px; margin-bottom: 14px; }
+    .familia p strong { color: var(--ink); }
+    .familia .btn { margin-top: 12px; width: 100%; }
+
+    /* ---------- 5. Escritório ---------- */
+    .fotos { display: grid; gap: 14px; grid-template-columns: 1fr 1fr; margin-bottom: 28px; }
+    .foto {
+      aspect-ratio: 4 / 3; border-radius: var(--radius); overflow: hidden;
+      border: 1px dashed var(--gold-soft); background: rgba(174,139,68,.06);
+      display: flex; align-items: center; justify-content: center; text-align: center;
+      padding: 12px; color: var(--gold-soft); font-size: 15px; font-weight: 600;
+    }
+    .foto.g { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
+    .foto img { width: 100%; height: 100%; object-fit: cover; }
+    .foto:has(img) { border-style: solid; border-color: var(--line); padding: 0; }
+    .dados { display: grid; gap: 14px; }
+    .dado { padding: 18px 20px; border-radius: var(--radius); background: var(--bg-elev); border: 1px solid var(--line); }
+    .dado dt { font-size: 14px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--gold-soft); margin-bottom: 4px; }
+    .dado dd { font-size: 18px; font-weight: 500; }
+    .bio { color: var(--ink-soft); max-width: 760px; margin-bottom: 28px; }
+    .bio strong { color: var(--ink); }
+
+    /* ---------- 6. Casos ---------- */
+    .casos { display: grid; gap: 18px; }
+    .caso { padding: 24px 22px; border-radius: var(--radius); background: var(--bg-elev); border: 1px solid var(--line); border-left: 4px solid var(--gold); }
+    .caso h3 { font-size: 14px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--gold-soft); margin-bottom: 6px; }
+    .caso p { color: var(--ink-soft); margin-bottom: 16px; }
+    .caso p:last-child { margin-bottom: 0; }
+
+    /* ---------- 7. Dúvidas ---------- */
+    .faq { display: grid; gap: 12px; max-width: 860px; }
+    .faq details { border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-elev); }
+    .faq summary {
+      list-style: none; cursor: pointer; padding: 20px 22px;
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+      font-size: 19px; font-weight: 600;
+    }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: '+'; flex: none; font-size: 28px; line-height: 1; color: var(--gold-soft); }
+    .faq details[open] summary::after { content: '–'; }
+    .faq .resp { padding: 0 22px 22px; color: var(--ink-soft); }
+    .faq .resp strong { color: var(--ink); }
+
+    /* ---------- Fecho e rodapé ---------- */
+    .fecho { text-align: center; }
+    .fecho .sec-sub { margin-left: auto; margin-right: auto; }
+    .fecho .btn { width: 100%; max-width: 460px; }
+    footer { padding: 32px 0 44px; border-top: 1px solid var(--line); color: var(--ink-mute); font-size: 14px; text-align: center; }
+    footer p { max-width: 780px; margin: 0 auto 10px; }
+    footer b { color: var(--ink-soft); }
+
+    /* ---------- Janela do vídeo ---------- */
+    .modal { position: fixed; inset: 0; z-index: 50; display: none; align-items: center; justify-content: center; padding: 16px; background: rgba(1,4,20,.92); }
+    .modal.aberto { display: flex; }
+    .modal-caixa { width: 100%; max-width: 980px; }
+    .modal-topo { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 12px; }
+    .modal-topo h3 { font-size: 19px; font-weight: 700; }
+    .modal-video { position: relative; aspect-ratio: 16 / 9; background: #000; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); }
+    .modal-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .modal-video .aviso { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 24px; color: var(--gold-soft); font-weight: 600; }
+
+    @media (min-width: 720px) {
+      .acoes { flex-direction: row; flex-wrap: wrap; }
+      .aulas { grid-template-columns: repeat(3, 1fr); }
+      .capa-tit { font-size: 17px; }
+      .casos { grid-template-columns: repeat(3, 1fr); }
+      .dados { grid-template-columns: repeat(3, 1fr); }
+      .fotos { grid-template-columns: 2fr 1fr; grid-template-rows: 1fr 1fr; }
+      .foto.g { grid-column: 1; grid-row: 1 / 3; aspect-ratio: auto; }
+      .foto { aspect-ratio: auto; min-height: 190px; }
+      .familia { padding: 44px 44px; }
+      .familia .btn { width: auto; }
+      .sec { padding: 76px 0; }
+    }
+    @media (min-width: 980px) {
+      .topbar nav { display: flex; }
+      .hero { min-height: 640px; display: flex; align-items: center; }
+      .hero-photo { position: absolute; right: 0; top: 0; bottom: 0; width: 56%; height: auto; max-height: none; }
+      .hero-photo::after {
+        background:
+          linear-gradient(90deg, var(--bg-deep) 0%, rgba(1,6,32,.7) 28%, rgba(1,6,32,0) 62%),
+          linear-gradient(180deg, rgba(1,6,32,0) 70%, var(--bg-deep) 100%);
+      }
+      .hero-body { margin-top: 0; padding: 64px 0; width: 100%; }
+      .hero-body .col { max-width: 640px; }
+      .video-grid { grid-template-columns: 1.35fr 1fr; gap: 44px; }
+      .capa-tit { font-size: 20px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .btn, .aula { transition: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       BARRA DO TOPO
+       ============================================================ -->
+  <header class="topbar">
+    <div class="wrap">
+      <img src="../assets/logo-workshop-600.webp" alt="Workshop Arquitetura do Legado" width="600" height="225">
+      <nav aria-label="Seções da página">
+        <a href="#aulas">Aulas</a>
+        <a href="#familia">Família</a>
+        <a href="#escritorio">O escritório</a>
+        <a href="#casos">Casos</a>
+        <a href="#duvidas">Dúvidas</a>
+      </nav>
+      <a class="btn btn-wa btn-sm js-grupo" data-local="topo" href="https://chat.whatsapp.com/HBlkd53hgfTDhgcqObq6vs" rel="noopener"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.1.6 4.2 1.6 6L4 29l8.2-1.6c1.8.9 3.7 1.4 5.8 1.4 6.6 0 12-5.4 12-12S22.6 3 16 3zm0 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-4.9 1 1-4.8-.2-.4c-1-1.6-1.5-3.4-1.5-5.3C5 9.5 9.9 4.6 16 4.6S27 9.5 27 15.6 22.1 24.8 16 24.8zm5.6-6.8c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-1.8-.9-3-1.6-4.2-3.6-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5 0-.2-.7-1.7-1-2.3-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.3 5.2 4.6 2 .8 2.7.9 3.7.8.6-.1 1.8-.7 2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.2-.6-.4z"/></svg> Grupo</a>
+    </div>
+  </header>
+
+  <main>
+  <!-- ============================================================
+       1. CONFIRMAÇÃO
+       ============================================================ -->
+  <section class="hero">
+    <div class="hero-photo"><img src="../assets/luiz-retrato.jpg" alt="Dr. Luiz Garcez" width="1066" height="1600" fetchpriority="high"></div>
+    <div class="hero-body">
+      <div class="wrap"><div class="col">
+        <div class="selo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          Vaga confirmada
+        </div>
+        <h1>Sua vaga no <span class="accent">Workshop Arquitetura do Legado</span> está confirmada</h1>
+        <ul class="quando" aria-label="Data e horário do workshop">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+            <span id="evData"><span class="pend">[INSERIR: data do workshop]</span></span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <span id="evHora"><span class="pend">[INSERIR: horário]</span></span>
+          </li>
+        </ul>
+        <p class="hero-sub">Aula ao vivo e gratuita, com o Dr. Luiz Garcez. O link de acesso é enviado somente pelo grupo do WhatsApp. Enquanto o dia não chega, assista às três aulas de preparação aqui embaixo.</p>
+        <div class="acoes">
+          <a class="btn btn-wa js-grupo" data-local="destaque" href="https://chat.whatsapp.com/HBlkd53hgfTDhgcqObq6vs" rel="noopener"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.1.6 4.2 1.6 6L4 29l8.2-1.6c1.8.9 3.7 1.4 5.8 1.4 6.6 0 12-5.4 12-12S22.6 3 16 3zm0 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-4.9 1 1-4.8-.2-.4c-1-1.6-1.5-3.4-1.5-5.3C5 9.5 9.9 4.6 16 4.6S27 9.5 27 15.6 22.1 24.8 16 24.8zm5.6-6.8c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-1.8-.9-3-1.6-4.2-3.6-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5 0-.2-.7-1.7-1-2.3-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.3 5.2 4.6 2 .8 2.7.9 3.7.8.6-.1 1.8-.7 2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.2-.6-.4z"/></svg> Entrar no grupo do WhatsApp</a>
+          <button type="button" class="btn btn-ghost" id="btnAgenda" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>
+            Salvar na agenda
+          </button>
+        </div>
+        <p class="nota">Gratuito. Você pode sair do grupo quando quiser.</p>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       2. VÍDEO DO DR. LUIZ (1 a 2 minutos)
+       Roteiro: quem ele é, o que a pessoa vai entender no dia e por que assistir às aulas antes.
+       ============================================================ -->
+  <section class="sec" id="comece">
+    <div class="wrap">
+      <p class="rotulo">Comece por aqui</p>
+      <h2>Um recado rápido do <span class="accent">Dr. Luiz Garcez</span></h2>
+      <div class="video-grid">
+        <button type="button" class="player js-video" data-video="boasvindas" data-titulo="Recado do Dr. Luiz Garcez" data-inline="1" aria-label="Assistir ao recado do Dr. Luiz Garcez">
+          <img src="../assets/luiz-corpo.jpg" alt="" loading="lazy" width="1066" height="1600">
+          <span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span>
+          <span class="tempo"><span class="pend">[INSERIR: duração]</span></span>
+        </button>
+        <ul class="topicos">
+          <li><span class="n">1</span><span><strong>Quem é o Dr. Luiz Garcez</strong> e por que ele trata desse assunto com famílias todos os dias.</span></li>
+          <li><span class="n">2</span><span><strong>O que você vai entender no dia do workshop</strong> sobre a sucessão do seu patrimônio.</span></li>
+          <li><span class="n">3</span><span><strong>Por que assistir às três aulas antes:</strong> você chega ao vivo já sabendo o que perguntar.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       3. AS 3 AULAS (todas liberadas)
+       Títulos e frases são rascunho, baseados nas três headlines das capturas. Ajustar ao conteúdo gravado.
+       ============================================================ -->
+  <section class="sec alt" id="aulas">
+    <div class="wrap">
+      <p class="rotulo">Aulas de preparação</p>
+      <h2>As três aulas já estão <span class="accent">liberadas</span></h2>
+      <p class="sec-sub">Assista na ordem que preferir, no seu tempo. Basta tocar na aula para começar.</p>
+      <div class="aulas">
+
+        <button type="button" class="aula js-video" data-video="aula1" data-titulo="Aula 1: O imposto sobre os seus aluguéis">
+          <div class="capa c1">
+            <img src="../assets/luiz-retrato.jpg" alt="" loading="lazy">
+            <div class="capa-txt"><span class="capa-num">AULA 01</span><div class="capa-tit">O imposto sobre os seus aluguéis</div></div>
+            <span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span>
+            <span class="tempo"><span class="pend">[INSERIR: duração]</span></span>
+          </div>
+          <div class="aula-info">
+            <div class="liberada">Liberada</div>
+            <h3>O imposto sobre os seus aluguéis</h3>
+            <p>Responde: como pagar menos imposto sobre os aluguéis, dentro da lei, com a Reforma Tributária chegando?</p>
+          </div>
+        </button>
+
+        <button type="button" class="aula js-video" data-video="aula2" data-titulo="Aula 2: O imposto sobre o seu patrimônio">
+          <div class="capa c2">
+            <img src="../assets/luiz-corpo.jpg" alt="" loading="lazy">
+            <div class="capa-txt"><span class="capa-num">AULA 02</span><div class="capa-tit">O imposto sobre o seu patrimônio</div></div>
+            <span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span>
+            <span class="tempo"><span class="pend">[INSERIR: duração]</span></span>
+          </div>
+          <div class="aula-info">
+            <div class="liberada">Liberada</div>
+            <h3>O imposto sobre o seu patrimônio</h3>
+            <p>Responde: o que muda no imposto do patrimônio com a virada do ano e o que dá para organizar antes?</p>
+          </div>
+        </button>
+
+        <button type="button" class="aula js-video" data-video="aula3" data-titulo="Aula 3: A herança dos seus filhos">
+          <div class="capa c3">
+            <img src="../assets/luiz-retrato.jpg" alt="" loading="lazy">
+            <div class="capa-txt"><span class="capa-num">AULA 03</span><div class="capa-tit">A herança dos seus filhos</div></div>
+            <span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span>
+            <span class="tempo"><span class="pend">[INSERIR: duração]</span></span>
+          </div>
+          <div class="aula-info">
+            <div class="liberada">Liberada</div>
+            <h3>A herança dos seus filhos</h3>
+            <p>Responde: como proteger e transferir o patrimônio para os filhos sem depender de inventário?</p>
+          </div>
+        </button>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       4. CONVITE À FAMÍLIA
+       ============================================================ -->
+  <section class="sec" id="familia">
+    <div class="wrap">
+      <div class="familia">
+        <p class="rotulo">Decisão de família</p>
+        <h2>Assista com seu <span class="accent">cônjuge e seus filhos</span></h2>
+        <p>O que você vai ver nas aulas envolve a casa inteira. <strong>Quando a família assiste junta, a conversa depois fica muito mais fácil:</strong> todos ouvem a mesma explicação, da mesma pessoa, ao mesmo tempo.</p>
+        <p>Envie esta página pelo WhatsApp para quem precisa estar com você nessa decisão.</p>
+        <a class="btn btn-wa" id="btnFamilia" href="https://wa.me/?text=" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.1.6 4.2 1.6 6L4 29l8.2-1.6c1.8.9 3.7 1.4 5.8 1.4 6.6 0 12-5.4 12-12S22.6 3 16 3zm0 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-4.9 1 1-4.8-.2-.4c-1-1.6-1.5-3.4-1.5-5.3C5 9.5 9.9 4.6 16 4.6S27 9.5 27 15.6 22.1 24.8 16 24.8zm5.6-6.8c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-1.8-.9-3-1.6-4.2-3.6-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5 0-.2-.7-1.7-1-2.3-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.3 5.2 4.6 2 .8 2.7.9 3.7.8.6-.1 1.8-.7 2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.2-.6-.4z"/></svg> Enviar para a minha família</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       5. PROVA DE QUE É REAL: escritório, equipe, OAB e endereço
+       Fotos: trocar o texto de cada .foto por <img src="../assets/ARQUIVO.jpg" alt="...">
+       ============================================================ -->
+  <section class="sec alt" id="escritorio">
+    <div class="wrap">
+      <p class="rotulo">Quem está por trás</p>
+      <h2>Um escritório de verdade, em <span class="accent">Criciúma, Santa Catarina</span></h2>
+      <p class="bio"><strong>Dr. Luiz Garcez</strong> é advogado, especialista em Planejamento Patrimonial e Holding Familiar, e fundador da <strong>Garcez Consultoria</strong>, com sede física em Criciúma. Se quiser conhecer o escritório pessoalmente antes de qualquer decisão, as portas estão abertas.</p>
+      <div class="fotos">
+        <div class="foto g">[INSERIR: foto da fachada ou recepção do escritório]</div>
+        <div class="foto">[INSERIR: foto da equipe]</div>
+        <div class="foto">[INSERIR: foto do Dr. Luiz atendendo]</div>
+      </div>
+      <dl class="dados">
+        <div class="dado"><dt>Registro profissional</dt><dd><span class="pend">[INSERIR: OAB/SC nº]</span></dd></div>
+        <div class="dado"><dt>Endereço</dt><dd><span class="pend">[INSERIR: rua, número, bairro]</span>, Criciúma, SC</dd></div>
+        <div class="dado"><dt>Atendimento</dt><dd><span class="pend">[INSERIR: dias e horários]</span></dd></div>
+      </dl>
+      <p style="margin-top:22px"><a class="btn btn-ghost" id="btnMapa" href="#" target="_blank" rel="noopener" hidden>Ver o escritório no mapa</a></p>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       6. CASOS (sem nomes): a situação da família e o que foi organizado
+       Só publicar com casos reais.
+       ============================================================ -->
+  <section class="sec" id="casos">
+    <div class="wrap">
+      <p class="rotulo">Casos de famílias atendidas</p>
+      <h2>Como era a situação e <span class="accent">o que foi organizado</span></h2>
+      <p class="sec-sub">Os nomes foram retirados para preservar as famílias.</p>
+      <div class="casos">
+        <article class="caso">
+          <h3>A situação da família</h3>
+          <p><span class="pend">[INSERIR: caso real 1, situação]</span></p>
+          <h3>O que foi organizado</h3>
+          <p><span class="pend">[INSERIR: caso real 1, o que foi feito]</span></p>
+        </article>
+        <article class="caso">
+          <h3>A situação da família</h3>
+          <p><span class="pend">[INSERIR: caso real 2, situação]</span></p>
+          <h3>O que foi organizado</h3>
+          <p><span class="pend">[INSERIR: caso real 2, o que foi feito]</span></p>
+        </article>
+        <article class="caso">
+          <h3>A situação da família</h3>
+          <p><span class="pend">[INSERIR: caso real 3, situação]</span></p>
+          <h3>O que foi organizado</h3>
+          <p><span class="pend">[INSERIR: caso real 3, o que foi feito]</span></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       7. DÚVIDAS COMUNS
+       ============================================================ -->
+  <section class="sec alt" id="duvidas">
+    <div class="wrap">
+      <p class="rotulo">Dúvidas comuns</p>
+      <h2>Antes de você <span class="accent">perguntar</span></h2>
+      <div class="faq">
+        <details>
+          <summary>É gratuito?</summary>
+          <div class="resp"><p>Sim. As três aulas desta página e o workshop ao vivo são <strong>gratuitos</strong>. Você não precisa pagar nada para assistir.</p></div>
+        </details>
+        <details>
+          <summary>Preciso ter holding?</summary>
+          <div class="resp"><p><strong>Não.</strong> O workshop é justamente para quem ainda tem o patrimônio no próprio nome (no CPF) e quer entender as opções. A holding é uma das formas de organizar, e no dia você vai ver quando ela faz sentido e quando não faz.</p></div>
+        </details>
+        <details>
+          <summary>Serve para o meu patrimônio?</summary>
+          <div class="resp"><p>O conteúdo foi pensado para famílias que têm imóveis, empresa ou aplicações no nome de pessoa física e querem organizar a sucessão. Assistindo às aulas e ao workshop, você consegue avaliar se faz sentido para o seu caso.</p></div>
+        </details>
+        <details>
+          <summary>Vai ter gravação?</summary>
+          <div class="resp"><p>O workshop é <strong>ao vivo e não fica gravado</strong>. Por isso vale salvar a data na agenda e entrar no grupo, onde o link é enviado. Já as três aulas de preparação ficam disponíveis nesta página.</p></div>
+        </details>
+        <details>
+          <summary>Como vou acessar no dia?</summary>
+          <div class="resp"><p>Pelo <strong>link enviado no grupo do WhatsApp</strong>, pouco antes do início. É só tocar no link e assistir, sem precisar baixar nada.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FECHO: mesma ação principal
+       ============================================================ -->
+  <section class="sec fecho">
+    <div class="wrap">
+      <h2>Já entrou no <span class="accent">grupo do workshop</span>?</h2>
+      <p class="sec-sub">É por lá que chegam o link da aula ao vivo e os lembretes.</p>
+      <a class="btn btn-wa js-grupo" data-local="fecho" href="https://chat.whatsapp.com/HBlkd53hgfTDhgcqObq6vs" rel="noopener"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.1.6 4.2 1.6 6L4 29l8.2-1.6c1.8.9 3.7 1.4 5.8 1.4 6.6 0 12-5.4 12-12S22.6 3 16 3zm0 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-4.9 1 1-4.8-.2-.4c-1-1.6-1.5-3.4-1.5-5.3C5 9.5 9.9 4.6 16 4.6S27 9.5 27 15.6 22.1 24.8 16 24.8zm5.6-6.8c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-1.8-.9-3-1.6-4.2-3.6-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5 0-.2-.7-1.7-1-2.3-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.3 5.2 4.6 2 .8 2.7.9 3.7.8.6-.1 1.8-.7 2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.2-.6-.4z"/></svg> Entrar no grupo do WhatsApp</a>
+    </div>
+  </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>Conteúdo de caráter informativo e educativo. Não substitui a análise individual do seu caso por um advogado, e resultados dependem da situação de cada família.</p>
+      <p>Este site não é afiliado ao Facebook, à Meta ou ao Google.</p>
+      <p>©2026. <b>Luiz Garcez</b>. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- Janela do vídeo das aulas -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTit">
+    <div class="modal-caixa">
+      <div class="modal-topo">
+        <h3 id="modalTit"></h3>
+        <button type="button" class="btn btn-ghost btn-sm" id="modalFechar">Fechar ✕</button>
+      </div>
+      <div class="modal-video" id="modalVideo"></div>
+    </div>
+  </div>
+
+  <script>
+  (function () {
+    var cfg = window.MPP_CONFIG;
+    var qs = location.search.slice(1);
+
+    function track(nome, dados) {
+      dados = dados || {}; dados.page_id = cfg.PAGE_ID;
+      try { if (window.fbq) fbq('trackCustom', nome, dados); } catch (_) {}
+      try { (window.dataLayer = window.dataLayer || []).push(Object.assign({ event: nome }, dados)); } catch (_) {}
+    }
+
+    /* ---------- Grupo do WhatsApp ---------- */
+    var grupo = cfg.GROUP_URL;
+    // UTMs só são anexadas a links de redirect (ex.: XPzap); convites diretos do WhatsApp ficam limpos.
+    if (qs && !/whatsapp\.com|wa\.me/i.test(grupo)) grupo += (grupo.indexOf('?') === -1 ? '?' : '&') + qs;
+    document.querySelectorAll('.js-grupo').forEach(function (a) {
+      a.setAttribute('href', grupo);
+      a.addEventListener('click', function () { track('JoinGroupClick', { local: a.dataset.local }); });
+    });
+
+    /* ---------- Data, horário e agenda ---------- */
+    var inicio = cfg.EVENT_START ? new Date(cfg.EVENT_START) : null;
+    if (inicio && !isNaN(inicio)) {
+      var tz = { timeZone: 'America/Sao_Paulo' };
+      var dia = inicio.toLocaleDateString('pt-BR', Object.assign({ day: 'numeric', month: 'long' }, tz));
+      var sem = inicio.toLocaleDateString('pt-BR', Object.assign({ weekday: 'long' }, tz));
+      var hora = inicio.toLocaleTimeString('pt-BR', Object.assign({ hour: '2-digit', minute: '2-digit' }, tz));
+      document.getElementById('evData').textContent = dia + ' (' + sem + ')';
+      document.getElementById('evHora').textContent = hora + ', horário de Brasília';
+
+      var fim = new Date(inicio.getTime() + cfg.EVENT_DURATION_MIN * 60000);
+      var utc = function (d) { return d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, ''); };
+      var titulo = 'Workshop Arquitetura do Legado, com o Dr. Luiz Garcez';
+      var desc = 'Aula ao vivo e gratuita. O link de acesso é enviado no grupo do WhatsApp: ' + cfg.GROUP_URL;
+      var btnAgenda = document.getElementById('btnAgenda');
+      btnAgenda.hidden = false;
+      btnAgenda.addEventListener('click', function () {
+        track('AddToCalendar');
+        var apple = /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent);
+        if (!apple) {
+          // Android e computador: abre o Google Agenda já preenchido.
+          window.open('https://calendar.google.com/calendar/render?action=TEMPLATE' +
+            '&text=' + encodeURIComponent(titulo) +
+            '&dates=' + utc(inicio) + '/' + utc(fim) +
+            '&details=' + encodeURIComponent(desc), '_blank', 'noopener');
+          return;
+        }
+        // iPhone, iPad e Mac: arquivo .ics, que abre direto no Calendário.
+        var ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Luiz Garcez//Workshop//PT', 'BEGIN:VEVENT',
+          'UID:workshop-' + utc(inicio) + '@lp.luizgarcez.com.br', 'DTSTAMP:' + utc(new Date()),
+          'DTSTART:' + utc(inicio), 'DTEND:' + utc(fim),
+          'SUMMARY:' + titulo, 'DESCRIPTION:' + desc.replace(/,/g, '\\,'),
+          'BEGIN:VALARM', 'TRIGGER:-PT30M', 'ACTION:DISPLAY', 'DESCRIPTION:' + titulo, 'END:VALARM',
+          'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+        var link = document.createElement('a');
+        link.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
+        link.download = 'workshop-arquitetura-do-legado.ics';
+        document.body.appendChild(link); link.click(); link.remove();
+      });
+    } else {
+      console.warn('[aulas] EVENT_START ainda não configurado.');
+    }
+
+    /* ---------- Convite à família ---------- */
+    var btnFam = document.getElementById('btnFamilia');
+    btnFam.setAttribute('href', 'https://wa.me/?text=' + encodeURIComponent(cfg.SHARE_TEXT + ' ' + cfg.SHARE_URL));
+    btnFam.addEventListener('click', function () { track('ShareFamily'); });
+
+    /* ---------- Mapa ---------- */
+    if (/^https?:\/\//i.test(cfg.MAPS_URL)) {
+      var mapa = document.getElementById('btnMapa');
+      mapa.href = cfg.MAPS_URL; mapa.hidden = false;
+    }
+
+    /* ---------- Vídeos ---------- */
+    var modal = document.getElementById('modal');
+    var modalVideo = document.getElementById('modalVideo');
+    var modalTit = document.getElementById('modalTit');
+    var quemAbriu = null;
+
+    function iframe(id, titulo) {
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0&modestbranding=1';
+      f.title = titulo;
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.allowFullscreen = true;
+      return f;
+    }
+    function fechar() {
+      modal.classList.remove('aberto');
+      modalVideo.textContent = '';
+      document.body.style.overflow = '';
+      if (quemAbriu) quemAbriu.focus();
+    }
+    document.querySelectorAll('.js-video').forEach(function (el) {
+      el.addEventListener('click', function () {
+        var chave = el.dataset.video, id = cfg.VIDEOS[chave], titulo = el.dataset.titulo;
+        track('VideoPlay', { video: chave });
+        if (id && el.dataset.inline) { el.appendChild(iframe(id, titulo)); return; }
+        quemAbriu = el;
+        modalTit.textContent = titulo;
+        modalVideo.textContent = '';
+        if (id) modalVideo.appendChild(iframe(id, titulo));
+        else {
+          var aviso = document.createElement('div');
+          aviso.className = 'aviso';
+          aviso.textContent = '[INSERIR: vídeo "' + chave + '" em MPP_CONFIG.VIDEOS]';
+          modalVideo.appendChild(aviso);
+        }
+        modal.classList.add('aberto');
+        document.body.style.overflow = 'hidden';
+        document.getElementById('modalFechar').focus();
+      });
+    });
+    document.getElementById('modalFechar').addEventListener('click', fechar);
+    modal.addEventListener('click', function (e) { if (e.target === modal) fechar(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal.classList.contains('aberto')) fechar(); });
+  })();
+  </script>
+</body>
+</html>
