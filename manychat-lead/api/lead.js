@@ -38,12 +38,15 @@ function telefone(v) {
 const chave = (v) => { const d = String(v || "").replace(/\D/g, "").replace(/^55(?=\d{10,11}$)/, ""); return d.slice(0, 2) + d.slice(-8); };
 
 async function buscar(lead, fone) {
-  const consultas = ["phone=" + encodeURIComponent(fone)];
-  if (lead.email) consultas.push("email=" + encodeURIComponent(lead.email));
+  const consultas = ["findBySystemField?phone=" + encodeURIComponent(fone)];
+  if (lead.email) consultas.push("findBySystemField?email=" + encodeURIComponent(lead.email));
+  // A API não busca por WhatsApp; o nome (completo, dobrado como em importações antigas, e só o primeiro) traz até 100 candidatos.
+  for (const n of new Set([lead.name, `${lead.first_name || ""} ${lead.last_name || ""}`.trim(), lead.name && `${lead.name} ${lead.name}`, lead.first_name])) if (n) consultas.push("findByName?name=" + encodeURIComponent(n));
   for (const q of consultas) {
-    const c = await mc("subscriber/findBySystemField?" + q).catch((e) => { if (e.status === 400 || e.status === 404) return null; throw e; });
+    const r = await mc("subscriber/" + q).catch((e) => { if (e.status === 400 || e.status === 404) return null; throw e; });
     // Só serve o contato que tem este mesmo WhatsApp; outro receberia a mensagem no lugar da pessoa.
-    if (c && c.id && chave(c.whatsapp_phone) === chave(fone)) return c;
+    const c = [].concat(r || []).find((x) => x.id && chave(x.whatsapp_phone) === chave(fone));
+    if (c) return c;
   }
   return null;
 }

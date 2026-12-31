@@ -42,7 +42,10 @@ assert.ok(r.out.repetido && !r.nomes.includes("addTagByName"), "repetido não re
 r = await rodar(base, { createSubscriber: (c) => (c.email ? erro() : undefined), findBySystemField: acha({ id: "9", whatsapp_phone: "+5511988887777" }) });
 assert.equal(r.chamadas.at(-1).corpo.subscriber_id, 7, "e-mail de outra pessoa não recebe a tag");
 
-r = await rodar(base, { createSubscriber: erro, findBySystemField: erro });
+r = await rodar(base, { createSubscriber: erro, findBySystemField: erro, findByName: acha([{ id: "3", whatsapp_phone: "+5511988887777" }, { id: "4", whatsapp_phone: FONE, tags: [] }]) });
+assert.equal(r.chamadas.at(-1).corpo.subscriber_id, 4, "achado pelo nome com o mesmo WhatsApp");
+
+r = await rodar(base, { createSubscriber: erro, findBySystemField: erro, findByName: erro });
 assert.deepEqual([r.status, r.nomes.at(-1), r.chamadas.at(-1).corpo.event_id], [502, "pendencia", "e1"]);
 
 r = await rodar(base, { createSubscriber: () => [401, {}] });
