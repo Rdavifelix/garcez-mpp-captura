@@ -30,10 +30,11 @@
     // Grupo do WhatsApp (mesmo link da página de obrigado; pode ser o redirect do XPzap).
     GROUP_URL: 'https://chat.whatsapp.com/HBlkd53hgfTDhgcqObq6vs',
 
-    // Vídeos: só o ID do YouTube (o trecho depois de "v=" ou de "youtu.be/").
+    // Vídeos: caminho de um arquivo .mp4 (ex.: '../assets/videos/aula-1.mp4', máx. 100 MB no GitHub)
+    // ou só o ID do YouTube (o trecho depois de "v=" ou de "youtu.be/").
     VIDEOS: {
       boasvindas: '',
-      aula1: '',
+      aula1: '../assets/videos/aula-1.mp4',
       aula2: '',
       aula3: ''
     },
@@ -235,7 +236,7 @@
     .modal-topo { display: flex; align-items: center; gap: 12px; padding: 10px 14px; }
     .modal-topo h3 { flex: 1; min-width: 0; font-size: 15px; font-weight: 600; }
     .modal-video { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #05070f; max-height: 78vh; margin: 0 auto; }
-    .modal-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .modal-video iframe, .modal-video video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
     .modal-video .aviso { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 24px; color: var(--gold-soft); font-weight: 600; }
     .modal-pe { padding: 14px; display: grid; gap: 12px; width: 100%; max-width: 760px; margin: 0 auto; }
     .modal-pe p { color: var(--ink-soft); font-size: 15px; }
@@ -328,7 +329,7 @@
                 data-desc="Como pagar menos imposto sobre os aluguéis, dentro da lei, com a Reforma Tributária chegando?">
           <div class="capa"><img src="../assets/logo-colunas.png" alt=""><span class="rotulo">Aula</span><span class="num">1</span><span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span></div>
           <div class="ep-tit">O imposto sobre os seus aluguéis</div>
-          <div class="ep-dur"><span class="pend">[duração]</span></div>
+          <div class="ep-dur">10 min</div>
         </button>
 
         <button type="button" class="ep js-video" data-i="2" data-video="aula2" data-rotulo="Aula 2" data-titulo="Aula 2: O imposto sobre o seu patrimônio"
@@ -524,7 +525,15 @@
       document.getElementById('modalTit').textContent = titulo;
       document.getElementById('modalDesc').textContent = ep.dataset.desc;
       modalVideo.textContent = '';
-      if (id) {
+      if (/\.mp4($|\?)/i.test(id)) {
+        var v = document.createElement('video');
+        v.controls = true; v.autoplay = true; v.playsInline = true; v.preload = 'metadata';
+        v.setAttribute('playsinline', '');
+        v.setAttribute('aria-label', titulo);
+        v.poster = id.replace(/\.mp4.*$/i, '.jpg');
+        v.src = id;
+        modalVideo.appendChild(v);
+      } else if (id) {
         var f = document.createElement('iframe');
         f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0&modestbranding=1&playsinline=1';
         f.title = titulo;

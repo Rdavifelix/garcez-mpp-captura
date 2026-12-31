@@ -2,6 +2,7 @@
 .claude/
 *.MP4
 *.mp4
+!assets/videos/*.mp4
 *.mov
 *.zip
 Lista de leads/
