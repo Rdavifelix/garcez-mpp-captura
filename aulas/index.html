@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Aulas de preparação | Workshop Arquitetura do Legado</title>
+  <meta name="description" content="Sua vaga está confirmada. Assista às três aulas de preparação do Workshop Arquitetura do Legado, com o Dr. Luiz Garcez.">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/favicon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/favicon-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <script>
+  /* ============================================================
+     CONFIG — único ponto de ajuste desta página
+     Tudo que está vazio ('') aparece na página como [INSERIR: ...]
+     ============================================================ */
+  window.MPP_CONFIG = {
+    PAGE_ID: 'mpp-aulas',
+
+    // Workshop ao vivo, no horário de Brasília. Enquanto EVENT_TIME estiver vazio, a página mostra
+    // [INSERIR: horário] e o botão "Salvar na agenda" fica escondido.
+    EVENT_DATE: '2027-01-10',   // domingo, 10 de janeiro
+    EVENT_TIME: '19:30',
+    EVENT_DURATION_MIN: 120,
+
+    // Grupo do WhatsApp (mesmo link da página de obrigado; pode ser o redirect do XPzap).
+    GROUP_URL: 'https://chat.whatsapp.com/HBlkd53hgfTDhgcqObq6vs',
+
+    // Vídeos: caminho de um arquivo .mp4 (ex.: '../assets/videos/aula-1.mp4', máx. 100 MB no GitHub)
+    // ou só o ID do YouTube (o trecho depois de "v=" ou de "youtu.be/").
+    VIDEOS: {
+      boasvindas: '../assets/videos/boas-vindas.mp4',
+      aula1: '../assets/videos/aula-1.mp4',
+      aula2: '../assets/videos/aula-2.mp4',
+      aula3: '../assets/videos/aula-3.mp4'
+    },
+
+    // Link que a pessoa envia para a família e a mensagem que vai junto.
+    SHARE_URL: 'https://lp.luizgarcez.com.br/aulas/',
+    SHARE_TEXT: 'Garanti minha vaga no Workshop Arquitetura do Legado, do advogado Luiz Garcez, sobre como o patrimônio da família chega aos filhos. Essa decisão envolve todos nós, e queria que você assistisse comigo. As aulas de preparação estão aqui:',
+
+    // Link do escritório no Google Maps (vazio = botão escondido).
+    MAPS_URL: ''
+  };
+  </script>
+
+  <!-- Meta Pixel (mesmo ID das capturas). Aqui só PageView: Lead e CompleteRegistration continuam na página de obrigado. -->
+  <script>
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+    document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1213118886545108');
+    fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1213118886545108&ev=PageView&noscript=1"/></noscript>
+
+  <style>
+    :root {
+      --gold: #ae8b44; --gold-soft: #c9a35a;
+      --navy: #02092b; --bg: #01030c;
+      --ouro: linear-gradient(135deg, #f1d999 0%, #c9a35a 45%, #8f6f2c 100%);
+      --serif: 'Playfair Display', Georgia, serif;
+      --line: rgba(255,255,255,.13);
+      --ink: #fff; --ink-soft: #d3d6dd; --ink-mute: #9a9eaa;
+      --wa: #25d366; --wa-deep: #1da851;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Poppins', system-ui, sans-serif;
+      color: var(--ink); font-size: 16px; line-height: 1.5;
+      background: var(--bg);
+      padding-bottom: calc(74px + env(safe-area-inset-bottom)); /* espaço das abas no celular */
+      -webkit-font-smoothing: antialiased;
+    }
+    /* Lavagem de cor atrás do cartaz, na paleta do workshop */
+    body::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 760px; z-index: -1;
+      background:
+        radial-gradient(60% 34% at 50% 0%, rgba(201,163,90,.20), rgba(201,163,90,0) 72%),
+        linear-gradient(180deg, #060d2e 0%, var(--bg) 70%);
+    }
+    img { max-width: 100%; display: block; }
+    button { font: inherit; color: inherit; }
+    a { color: inherit; }
+    .wrap { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 16px; }
+    .accent { color: var(--gold-soft); }
+    .claro { background: var(--ouro); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    :focus-visible { outline: 3px solid var(--gold-soft); outline-offset: 3px; }
+    [hidden] { display: none !important; }
+    .btn.so-pc { display: none; }
+
+    /* ---------- Topo ---------- */
+    .topbar .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 58px; }
+    .topbar img { height: 34px; width: auto; object-fit: contain; }
+    .topbar .selo { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-soft); }
+    .topbar .selo svg { width: 16px; height: 16px; }
+    .topbar .btn { display: none; }
+
+    /* ---------- Botões ---------- */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 48px; padding: 10px 18px; border-radius: 6px; border: 0; cursor: pointer;
+      font-weight: 600; font-size: 16px; letter-spacing: .01em; text-decoration: none; white-space: nowrap;
+    }
+    .btn svg { width: 22px; height: 22px; flex: none; }
+    .btn-play { background: var(--ouro); color: #1a1405; }
+    .btn-cinza { background: rgba(255,255,255,.04); color: #fff; border: 1px solid rgba(201,163,90,.55); }
+    .btn-wa { background: rgba(255,255,255,.04); color: #fff; border: 1px solid rgba(201,163,90,.55); }
+    .btn-wa svg, .btn-cinza.js-grupo svg { color: var(--wa); }
+    .btn-wa.cheio { background: linear-gradient(180deg, var(--wa), var(--wa-deep)); border: 0; }
+    .btn-wa.cheio svg { color: #fff; }
+
+    /* ---------- Cartaz ---------- */
+    .cartaz {
+      position: relative; overflow: hidden; margin-top: 6px;
+      aspect-ratio: 1 / 1.05; border-radius: 14px;
+      border: 1px solid rgba(201,163,90,.45);
+      box-shadow: 0 30px 70px rgba(0,0,0,.6), inset 0 0 0 5px #050a1f, inset 0 0 0 6px rgba(201,163,90,.22);
+      background: linear-gradient(170deg, #0b1440 0%, #050a1f 55%, #01030c 100%);
+      display: flex; flex-direction: column; justify-content: flex-end; align-items: center;
+      padding: 18px 14px 14px; text-align: center;
+    }
+    /* Halo dourado discreto atrás do logo, respirando devagar */
+    .cartaz::before {
+      content: ''; position: absolute; width: 120%; aspect-ratio: 1; left: -10%; top: -38%;
+      background: radial-gradient(circle, rgba(201,163,90,.42), rgba(201,163,90,0) 62%);
+      animation: halo 9s ease-in-out infinite alternate; pointer-events: none;
+    }
+    @keyframes halo { from { opacity: .65; } to { opacity: 1; } }
+    .cartaz .base {
+      position: absolute !important; inset: 0;
+      background: linear-gradient(180deg, rgba(1,3,12,0) 45%, rgba(1,3,12,.85) 100%);
+    }
+    @media (prefers-reduced-motion: reduce) { .cartaz::before { animation: none; } }
+    .cartaz > * { position: relative; z-index: 1; }
+    .cartaz .base { z-index: 0; }
+    .cartaz .arte { width: 88%; height: auto; object-fit: contain; max-width: 420px; margin-bottom: auto; margin-top: 12%; filter: drop-shadow(0 10px 26px rgba(0,0,0,.6)); }
+    h1 { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .quando { font-size: 14px; font-weight: 400; letter-spacing: .04em; color: var(--ink-soft); margin-bottom: 16px; }
+    .quando .sep { color: var(--gold-soft); margin: 0 6px; }
+    .acoes { display: flex; gap: 10px; width: 100%; }
+    .acoes .btn { flex: 1; }
+    .pend { color: var(--gold-soft); border-bottom: 1px dashed var(--gold-soft); font-weight: 600; }
+
+    /* ---------- Fileira de aulas ---------- */
+    .fila { padding-top: 26px; }
+    .fila h2 { font-family: var(--serif); font-size: 22px; font-weight: 600; margin-bottom: 12px; }
+    .trilho {
+      display: flex; align-items: flex-start; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 16px;
+      margin: 0 -16px; padding: 4px 16px 10px; scrollbar-width: none;
+    }
+    .trilho::-webkit-scrollbar { display: none; }
+    .ep { display: block; flex: 0 0 68%; max-width: 300px; scroll-snap-align: start; text-align: left; background: none; border: 0; cursor: pointer; padding: 0; }
+    .capa {
+      position: relative; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden;
+      background: linear-gradient(150deg, #0d1640 0%, #050a1f 60%, #02040f 100%);
+      border: 1px solid rgba(201,163,90,.38);
+    }
+    .capa::before { content: ''; position: absolute; inset: 0; background: radial-gradient(55% 80% at 80% 45%, rgba(201,163,90,.22), rgba(201,163,90,0) 70%); }
+    .capa img { position: absolute; right: 6%; top: 50%; transform: translateY(-50%); height: 62%; width: auto; max-width: none; object-fit: contain; opacity: .16; }
+    .capa .rotulo { position: absolute; left: 16px; top: 14px; font-size: 11px; font-weight: 500; letter-spacing: .22em; text-transform: uppercase; color: var(--gold-soft); }
+    .capa .num {
+      position: absolute; left: 16px; bottom: 12px;
+      font-family: var(--serif); font-size: 80px; font-weight: 600; line-height: 1;
+      background: var(--ouro); -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .capa .chip {
+      position: absolute; left: 16px; bottom: 16px;
+      font-family: var(--serif); font-size: 24px; font-weight: 600; line-height: 1.1;
+      background: var(--ouro); -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .capa .play {
+      position: absolute; right: 14px; bottom: 14px;
+      width: 38px; height: 38px; border-radius: 50%;
+      border: 1px solid var(--gold-soft); color: var(--gold-soft);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .capa .play svg { width: 14px; height: 14px; margin-left: 2px; }
+    .ep-tit { font-size: 15px; font-weight: 500; line-height: 1.35; margin-top: 10px; }
+    .ep-dur { font-size: 13px; color: var(--ink-mute); margin-top: 2px; }
+
+    /* ---------- Família ---------- */
+    .familia {
+      margin-top: 22px; padding: 16px; border-radius: 10px;
+      border: 1px solid rgba(201,163,90,.45);
+      background: linear-gradient(135deg, rgba(201,163,90,.14), rgba(5,10,31,.6) 60%);
+    }
+    .familia h2 { font-family: var(--serif); font-size: 21px; line-height: 1.25; font-weight: 600; margin-bottom: 14px; }
+    .familia .btn { width: 100%; }
+
+    /* ---------- Mais informações (recolhido) ---------- */
+    .mais { padding-top: 28px; }
+    .mais h2 { font-family: var(--serif); font-size: 22px; font-weight: 600; margin-bottom: 6px; }
+    .mais details { border-bottom: 1px solid var(--line); }
+    .mais summary {
+      list-style: none; cursor: pointer; padding: 15px 0;
+      display: flex; justify-content: space-between; align-items: center; gap: 14px;
+      font-size: 16px; font-weight: 500;
+    }
+    .mais summary::-webkit-details-marker { display: none; }
+    .mais summary::after { content: '+'; flex: none; font-size: 24px; line-height: 1; color: var(--gold-soft); }
+    .mais details[open] summary::after { content: '–'; }
+    .resp { padding: 0 0 16px; color: var(--ink-soft); font-size: 15px; max-width: 760px; }
+    .resp strong { color: var(--ink); }
+    .resp p + p { margin-top: 8px; }
+    .resp ul { margin: 0 0 0 20px; display: grid; gap: 6px; }
+
+    footer { padding: 22px 0 8px; color: var(--ink-mute); font-size: 12px; text-align: center; }
+
+    /* ---------- Abas fixas (celular) ---------- */
+    .abas {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+      display: flex; background: #01030c; border-top: 1px solid var(--line);
+      padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+    }
+    .aba {
+      flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px;
+      min-height: 58px; padding: 6px 2px; background: none; border: 0; cursor: pointer; text-decoration: none;
+      font-size: 12px; font-weight: 500; color: var(--ink-soft);
+    }
+    .aba svg { width: 26px; height: 26px; }
+    .aba.ativa { color: #fff; }
+    .aba.wa { color: #fff; }
+    .aba.wa svg { color: var(--wa); }
+    .aba.ativa svg { color: var(--gold-soft); }
+
+    /* ---------- Tela do vídeo ---------- */
+    .modal { position: fixed; inset: 0; z-index: 50; display: none; flex-direction: column; background: #000; overflow-y: auto; }
+    .modal.aberto { display: flex; }
+    .modal-topo { display: flex; align-items: center; gap: 12px; padding: 10px 14px; }
+    .modal-topo h3 { flex: 1; min-width: 0; font-size: 15px; font-weight: 600; }
+    .modal-video { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #05070f; max-height: 78vh; margin: 0 auto; }
+    .modal-video iframe, .modal-video video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .modal-video .aviso { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 24px; color: var(--gold-soft); font-weight: 600; }
+    .modal-pe { padding: 14px; display: grid; gap: 12px; width: 100%; max-width: 760px; margin: 0 auto; }
+    .modal-pe p { color: var(--ink-soft); font-size: 15px; }
+    .modal-pe .btn { min-height: 54px; font-size: 17px; }
+
+    @media (min-width: 760px) {
+      body { padding-bottom: 0; font-size: 17px; }
+      body::before { height: 900px; }
+      .wrap { padding: 0 40px; }
+      .abas { display: none; }
+      .topbar .wrap { min-height: 76px; }
+      .topbar img { height: 46px; }
+      .topbar .btn { display: inline-flex; }
+      .topbar .selo { margin-left: auto; margin-right: 18px; font-size: 14px; }
+      .cartaz {
+        aspect-ratio: auto; min-height: 420px; align-items: center; justify-content: center;
+        padding: 44px 48px; text-align: center;
+      }
+      .cartaz::before { width: 60%; left: 20%; top: -70%; }
+      .cartaz .base { background: linear-gradient(180deg, rgba(1,3,12,0) 55%, rgba(1,3,12,.6) 100%); }
+      .cartaz .arte { width: 440px; margin: 0 0 26px; }
+      .quando { font-size: 19px; margin-bottom: 20px; }
+      .acoes { width: auto; }
+      .acoes .btn { flex: none; min-height: 56px; padding: 12px 30px; font-size: 18px; }
+      .btn.so-pc { display: inline-flex; }
+      .acoes .js-grupo { display: none; } /* no computador o grupo fica no topo */
+      .fila h2, .mais h2 { font-size: 28px; }
+      .trilho { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; overflow: visible; }
+      .ep { max-width: none; }
+      .ep:hover .capa { border-color: var(--gold-soft); box-shadow: 0 0 0 1px var(--gold-soft), 0 14px 40px rgba(201,163,90,.18); }
+      .capa .num { font-size: 96px; }
+      .capa .chip { font-size: 28px; }
+      .ep-tit { font-size: 17px; }
+      .familia { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 22px 28px; margin-top: 30px; }
+      .familia h2 { font-size: 26px; margin: 0; }
+      .familia .btn { width: auto; }
+      .mais { padding-top: 40px; }
+      .modal-topo { padding: 14px 40px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="wrap">
+      <img src="../assets/logo-workshop-600.webp" alt="" width="600" height="225">
+      <span class="selo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+        Vaga confirmada
+      </span>
+      <a class="btn btn-wa js-grupo" data-local="topo" href="https://chat.whatsapp.com/HBlkd53hgfTDhgcqObq6vs" rel="noopener"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.1.6 4.2 1.6 6L4 29l8.2-1.6c1.8.9 3.7 1.4 5.8 1.4 6.6 0 12-5.4 12-12S22.6 3 16 3zm0 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-4.9 1 1-4.8-.2-.4c-1-1.6-1.5-3.4-1.5-5.3C5 9.5 9.9 4.6 16 4.6S27 9.5 27 15.6 22.1 24.8 16 24.8zm5.6-6.8c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-1.8-.9-3-1.6-4.2-3.6-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5 0-.2-.7-1.7-1-2.3-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.3 5.2 4.6 2 .8 2.7.9 3.7.8.6-.1 1.8-.7 2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.2-.6-.4z"/></svg> Entrar no grupo</a>
+    </div>
+  </header>
+
+  <main>
+  <!-- ============================================================
+       CARTAZ: data do workshop + botão que começa a assistir
+       ============================================================ -->
+  <section class="wrap">
+    <div class="cartaz">
+      <span class="base" aria-hidden="true"></span>
+      <h1>Workshop Arquitetura do Legado: sua vaga está confirmada</h1>
+      <img class="arte" src="../assets/logo-workshop-3d.png" alt="Workshop Arquitetura do Legado" width="1200" height="505" fetchpriority="high">
+      <p class="quando"><span id="evData"><span class="pend">[INSERIR: data]</span></span><span class="sep">•</span><span id="evHora"><span class="pend">[horário]</span></span><span class="sep">•</span>Ao vivo</p>
+      <div class="acoes">
+        <button type="button" class="btn btn-play js-video" data-i="0"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg> Assistir</button>
+        <button type="button" class="btn btn-cinza js-agenda so-pc" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg> Salvar na agenda</button>
+        <a class="btn btn-cinza js-grupo" data-local="cartaz" href="https://chat.whatsapp.com/HBlkd53hgfTDhgcqObq6vs" rel="noopener"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.1.6 4.2 1.6 6L4 29l8.2-1.6c1.8.9 3.7 1.4 5.8 1.4 6.6 0 12-5.4 12-12S22.6 3 16 3zm0 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-4.9 1 1-4.8-.2-.4c-1-1.6-1.5-3.4-1.5-5.3C5 9.5 9.9 4.6 16 4.6S27 9.5 27 15.6 22.1 24.8 16 24.8zm5.6-6.8c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-1.8-.9-3-1.6-4.2-3.6-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5 0-.2-.7-1.7-1-2.3-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.3 5.2 4.6 2 .8 2.7.9 3.7.8.6-.1 1.8-.7 2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.2-.6-.4z"/></svg> Grupo</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       AULAS (todas liberadas). Ordem = ordem do botão "Próxima".
+       Títulos e frases são rascunho, baseados nas três headlines das capturas.
+       ============================================================ -->
+  <section class="fila" id="aulas">
+    <div class="wrap">
+      <h2>Aulas liberadas</h2>
+      <div class="trilho">
+
+        <button type="button" class="ep js-video" data-i="0" data-video="boasvindas" data-rotulo="Recado" data-titulo="Recado do Dr. Luiz Garcez"
+                data-desc="Quem ele é, o que você vai entender no dia e por que assistir às aulas antes.">
+          <div class="capa"><img src="../assets/logo-colunas.png" alt=""><span class="rotulo">Boas-vindas</span><span class="chip">Comece aqui</span><span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span></div>
+          <div class="ep-tit">Recado do Dr. Luiz Garcez</div>
+          <div class="ep-dur">2 min</div>
+        </button>
+
+        <button type="button" class="ep js-video" data-i="1" data-video="aula1" data-rotulo="Aula 1" data-titulo="Aula 1: O imposto sobre os seus aluguéis"
+                data-desc="Como pagar menos imposto sobre os aluguéis, dentro da lei, com a Reforma Tributária chegando?">
+          <div class="capa"><img src="../assets/logo-colunas.png" alt=""><span class="rotulo">Aula</span><span class="num">1</span><span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span></div>
+          <div class="ep-tit">O imposto sobre os seus aluguéis</div>
+          <div class="ep-dur">10 min</div>
+        </button>
+
+        <button type="button" class="ep js-video" data-i="2" data-video="aula2" data-rotulo="Aula 2" data-titulo="Aula 2: O novo imposto sobre lucros e altas rendas"
+                data-desc="O que mudou na distribuição de lucros da sua empresa e quem passa a pagar o imposto mínimo?">
+          <div class="capa"><img src="../assets/logo-colunas.png" alt=""><span class="rotulo">Aula</span><span class="num">2</span><span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span></div>
+          <div class="ep-tit">O novo imposto sobre lucros e altas rendas</div>
+          <div class="ep-dur">8 min</div>
+        </button>
+
+        <button type="button" class="ep js-video" data-i="3" data-video="aula3" data-rotulo="Aula 3" data-titulo="Aula 3: A herança dos seus filhos"
+                data-desc="Como proteger e transferir o patrimônio para os filhos sem depender de inventário?">
+          <div class="capa"><img src="../assets/logo-colunas.png" alt=""><span class="rotulo">Aula</span><span class="num">3</span><span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span></div>
+          <div class="ep-tit">A herança dos seus filhos</div>
+          <div class="ep-dur">14 min</div>
+        </button>
+
+      </div>
+
+      <!-- CONVITE À FAMÍLIA -->
+      <div class="familia" id="familia">
+        <h2>Assista com seu <span class="claro">cônjuge e seus filhos</span></h2>
+        <a class="btn btn-wa js-familia" data-local="bloco" href="https://wa.me/?text=" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.1.6 4.2 1.6 6L4 29l8.2-1.6c1.8.9 3.7 1.4 5.8 1.4 6.6 0 12-5.4 12-12S22.6 3 16 3zm0 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-4.9 1 1-4.8-.2-.4c-1-1.6-1.5-3.4-1.5-5.3C5 9.5 9.9 4.6 16 4.6S27 9.5 27 15.6 22.1 24.8 16 24.8zm5.6-6.8c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-1.8-.9-3-1.6-4.2-3.6-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5 0-.2-.7-1.7-1-2.3-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.3 5.2 4.6 2 .8 2.7.9 3.7.8.6-.1 1.8-.7 2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.2-.6-.4z"/></svg> Enviar para a família</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       MAIS INFORMAÇÕES: tudo recolhido, abre ao tocar
+       ============================================================ -->
+  <section class="mais" id="mais">
+    <div class="wrap">
+      <h2>Mais informações</h2>
+
+      <details>
+        <summary>O que será mostrado ao vivo</summary>
+        <div class="resp">
+          <ul>
+            <li>O que costuma travar a transferência de imóveis e empresas entre gerações.</li>
+            <li>Quando a doação ou o testamento resolvem, e quando criam um problema novo.</li>
+            <li>O que a Reforma Tributária muda para quem tem patrimônio em família.</li>
+            <li>Por onde começar, mesmo que nada esteja organizado hoje.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details>
+        <summary>Quem é o Dr. Luiz Garcez</summary>
+        <div class="resp">
+          <p>Advogado, especialista em Planejamento Patrimonial e Holding Familiar, fundador da <strong>Garcez Consultoria</strong>, com sede física em Criciúma, Santa Catarina.</p>
+          <p><a class="btn btn-cinza" id="btnMapa" href="#" target="_blank" rel="noopener" hidden>Ver no mapa</a></p>
+        </div>
+      </details>
+
+      <details>
+        <summary>É gratuito?</summary>
+        <div class="resp"><p>Sim. As aulas desta página e o workshop ao vivo são gratuitos.</p></div>
+      </details>
+      <details>
+        <summary>Preciso ter holding?</summary>
+        <div class="resp"><p>Não. O workshop é para quem ainda tem o patrimônio no próprio nome e quer entender as opções.</p></div>
+      </details>
+      <details>
+        <summary>Vai ter gravação?</summary>
+        <div class="resp"><p>O workshop é ao vivo e não fica gravado. O link é enviado no grupo do WhatsApp, pouco antes do início.</p></div>
+      </details>
+    </div>
+  </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>Conteúdo informativo, não substitui a análise individual do seu caso. Este site não é afiliado à Meta ou ao Google. ©2026 Luiz Garcez.</p>
+    </div>
+  </footer>
+
+  <!-- Abas fixas no celular -->
+  <nav class="abas" aria-label="Atalhos">
+    <a class="aba ativa" href="#aulas">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v10a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 15.5zM10 7.6v5.8l5-2.9zM7 19h10v1.6H7z"/></svg>
+      Aulas
+    </a>
+    <a class="aba wa js-grupo" data-local="abas" href="https://chat.whatsapp.com/HBlkd53hgfTDhgcqObq6vs" rel="noopener"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.1.6 4.2 1.6 6L4 29l8.2-1.6c1.8.9 3.7 1.4 5.8 1.4 6.6 0 12-5.4 12-12S22.6 3 16 3zm0 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-4.9 1 1-4.8-.2-.4c-1-1.6-1.5-3.4-1.5-5.3C5 9.5 9.9 4.6 16 4.6S27 9.5 27 15.6 22.1 24.8 16 24.8zm5.6-6.8c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-1.8-.9-3-1.6-4.2-3.6-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5 0-.2-.7-1.7-1-2.3-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.3 5.2 4.6 2 .8 2.7.9 3.7.8.6-.1 1.8-.7 2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.2-.6-.4z"/></svg>Grupo</a>
+    <button type="button" class="aba js-agenda" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>Agenda</button>
+    <a class="aba js-familia" data-local="abas" href="https://wa.me/?text=" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17.5" cy="9" r="2.4"/><path d="M17 14.2c2.7.2 4.5 2.2 4.5 5"/></svg>Família</a>
+  </nav>
+
+  <!-- Tela do vídeo -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTit">
+    <div class="modal-topo">
+      <button type="button" class="btn btn-cinza" id="modalFechar">← Voltar</button>
+      <h3 id="modalTit"></h3>
+    </div>
+    <div class="modal-video" id="modalVideo"></div>
+    <div class="modal-pe">
+      <p id="modalDesc"></p>
+      <button type="button" class="btn btn-play" id="modalProx"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg> <span id="modalProxTxt"></span></button>
+      <a class="btn btn-wa cheio js-grupo" id="modalGrupo" data-local="fim-das-aulas" href="https://chat.whatsapp.com/HBlkd53hgfTDhgcqObq6vs" rel="noopener" hidden><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.1.6 4.2 1.6 6L4 29l8.2-1.6c1.8.9 3.7 1.4 5.8 1.4 6.6 0 12-5.4 12-12S22.6 3 16 3zm0 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-4.9 1 1-4.8-.2-.4c-1-1.6-1.5-3.4-1.5-5.3C5 9.5 9.9 4.6 16 4.6S27 9.5 27 15.6 22.1 24.8 16 24.8zm5.6-6.8c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-1.8-.9-3-1.6-4.2-3.6-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5 0-.2-.7-1.7-1-2.3-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.3 5.2 4.6 2 .8 2.7.9 3.7.8.6-.1 1.8-.7 2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.2-.6-.4z"/></svg> Entrar no grupo do WhatsApp</a>
+    </div>
+  </div>
+
+  <script>
+  (function () {
+    var cfg = window.MPP_CONFIG;
+    var qs = location.search.slice(1);
+
+    function track(nome, dados) {
+      dados = dados || {}; dados.page_id = cfg.PAGE_ID;
+      try { if (window.fbq) fbq('trackCustom', nome, dados); } catch (_) {}
+      try { (window.dataLayer = window.dataLayer || []).push(Object.assign({ event: nome }, dados)); } catch (_) {}
+    }
+
+    /* ---------- Grupo do WhatsApp ---------- */
+    var grupo = cfg.GROUP_URL;
+    // UTMs só são anexadas a links de redirect (ex.: XPzap); convites diretos do WhatsApp ficam limpos.
+    if (qs && !/whatsapp\.com|wa\.me/i.test(grupo)) grupo += (grupo.indexOf('?') === -1 ? '?' : '&') + qs;
+    document.querySelectorAll('.js-grupo').forEach(function (a) {
+      a.setAttribute('href', grupo);
+      a.addEventListener('click', function () { track('JoinGroupClick', { local: a.dataset.local }); });
+    });
+
+    /* ---------- Convite à família ---------- */
+    document.querySelectorAll('.js-familia').forEach(function (a) {
+      a.setAttribute('href', 'https://wa.me/?text=' + encodeURIComponent(cfg.SHARE_TEXT + ' ' + cfg.SHARE_URL));
+      a.addEventListener('click', function () { track('ShareFamily', { local: a.dataset.local }); });
+    });
+
+    /* ---------- Data, horário e agenda ---------- */
+    var tz = { timeZone: 'America/Sao_Paulo' };
+    var temData = /^\d{4}-\d{2}-\d{2}$/.test(cfg.EVENT_DATE), temHora = /^\d{2}:\d{2}$/.test(cfg.EVENT_TIME);
+    if (temData) {
+      var meioDia = new Date(cfg.EVENT_DATE + 'T12:00:00-03:00');
+      var sem = meioDia.toLocaleDateString('pt-BR', Object.assign({ weekday: 'long' }, tz));
+      var dia = meioDia.toLocaleDateString('pt-BR', Object.assign({ day: 'numeric', month: 'long' }, tz));
+      document.getElementById('evData').textContent = sem.charAt(0).toUpperCase() + sem.slice(1) + ', ' + dia;
+    }
+    var inicio = temData && temHora ? new Date(cfg.EVENT_DATE + 'T' + cfg.EVENT_TIME + ':00-03:00') : null;
+    if (inicio && !isNaN(inicio)) {
+      document.getElementById('evHora').textContent = cfg.EVENT_TIME;
+
+      var fim = new Date(inicio.getTime() + cfg.EVENT_DURATION_MIN * 60000);
+      var utc = function (d) { return d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, ''); };
+      var titulo = 'Workshop Arquitetura do Legado, com o Dr. Luiz Garcez';
+      var desc = 'Aula ao vivo e gratuita. O link de acesso é enviado no grupo do WhatsApp: ' + cfg.GROUP_URL;
+      document.querySelectorAll('.js-agenda').forEach(function (btnAgenda) {
+      btnAgenda.hidden = false;
+      btnAgenda.addEventListener('click', function () {
+        track('AddToCalendar');
+        var apple = /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent);
+        if (!apple) {
+          // Android e computador: abre o Google Agenda já preenchido.
+          window.open('https://calendar.google.com/calendar/render?action=TEMPLATE' +
+            '&text=' + encodeURIComponent(titulo) +
+            '&dates=' + utc(inicio) + '/' + utc(fim) +
+            '&details=' + encodeURIComponent(desc), '_blank', 'noopener');
+          return;
+        }
+        // iPhone, iPad e Mac: arquivo .ics, que abre direto no Calendário.
+        var ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Luiz Garcez//Workshop//PT', 'BEGIN:VEVENT',
+          'UID:workshop-' + utc(inicio) + '@lp.luizgarcez.com.br', 'DTSTAMP:' + utc(new Date()),
+          'DTSTART:' + utc(inicio), 'DTEND:' + utc(fim),
+          'SUMMARY:' + titulo, 'DESCRIPTION:' + desc.replace(/,/g, '\\,'),
+          'BEGIN:VALARM', 'TRIGGER:-PT30M', 'ACTION:DISPLAY', 'DESCRIPTION:' + titulo, 'END:VALARM',
+          'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+        var link = document.createElement('a');
+        link.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
+        link.download = 'workshop-arquitetura-do-legado.ics';
+        document.body.appendChild(link); link.click(); link.remove();
+      });
+      });
+    } else {
+      console.warn('[aulas] EVENT_DATE/EVENT_TIME ainda não configurados.');
+    }
+
+    /* ---------- Mapa ---------- */
+    if (/^https?:\/\//i.test(cfg.MAPS_URL)) {
+      var mapa = document.getElementById('btnMapa');
+      mapa.href = cfg.MAPS_URL; mapa.hidden = false;
+    }
+
+    /* ---------- Tela do vídeo, com "Próxima aula" ---------- */
+    var eps = Array.prototype.slice.call(document.querySelectorAll('.ep'));
+    var modal = document.getElementById('modal');
+    var modalVideo = document.getElementById('modalVideo');
+    var prox = document.getElementById('modalProx');
+    var atual = 0, quemAbriu = null;
+
+    function mostrar(i) {
+      atual = i;
+      var ep = eps[i], chave = ep.dataset.video, id = cfg.VIDEOS[chave], titulo = ep.dataset.titulo;
+      track('VideoPlay', { video: chave });
+      document.getElementById('modalTit').textContent = titulo;
+      document.getElementById('modalDesc').textContent = ep.dataset.desc;
+      modalVideo.textContent = '';
+      if (/\.mp4($|\?)/i.test(id)) {
+        var v = document.createElement('video');
+        v.controls = true; v.autoplay = true; v.playsInline = true; v.preload = 'metadata';
+        v.setAttribute('playsinline', '');
+        v.setAttribute('aria-label', titulo);
+        v.poster = id.replace(/\.mp4.*$/i, '.jpg');
+        v.src = id;
+        modalVideo.appendChild(v);
+      } else if (id) {
+        var f = document.createElement('iframe');
+        f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0&modestbranding=1&playsinline=1';
+        f.title = titulo;
+        f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        f.allowFullscreen = true;
+        modalVideo.appendChild(f);
+      } else {
+        var aviso = document.createElement('div');
+        aviso.className = 'aviso';
+        aviso.textContent = '[INSERIR: vídeo "' + chave + '" em MPP_CONFIG.VIDEOS]';
+        modalVideo.appendChild(aviso);
+      }
+      var temProx = i < eps.length - 1;
+      prox.hidden = !temProx;
+      document.getElementById('modalGrupo').hidden = temProx;
+      if (temProx) document.getElementById('modalProxTxt').textContent = 'Próxima: ' + eps[i + 1].dataset.rotulo;
+      modal.scrollTop = 0;
+    }
+    function fechar() {
+      modal.classList.remove('aberto');
+      modalVideo.textContent = '';
+      document.body.style.overflow = '';
+      if (quemAbriu) quemAbriu.focus();
+    }
+    document.querySelectorAll('.js-video').forEach(function (el) {
+      el.addEventListener('click', function () {
+        quemAbriu = el;
+        mostrar(Number(el.dataset.i));
+        modal.classList.add('aberto');
+        document.body.style.overflow = 'hidden';
+        document.getElementById('modalFechar').focus();
+      });
+    });
+    prox.addEventListener('click', function () { mostrar(atual + 1); });
+    document.getElementById('modalFechar').addEventListener('click', fechar);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal.classList.contains('aberto')) fechar(); });
+  })();
+  </script>
+</body>
+</html>
