@@ -37,6 +37,13 @@
     t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
     document,'script','https://connect.facebook.net/en_US/fbevents.js');
     fbq('init', '1213118886545108');
+      // Guarda o ID da inscrição (cookie de 90 dias + localStorage) para a página de aulas saber quem está assistindo.
+      (function () {
+        var v = new URLSearchParams(location.search).get('lead_id') || '';
+        if (!/^[\w-]{8,64}$/.test(v)) return;
+        document.cookie = 'mpp_lead=' + v + '; path=/; max-age=7776000; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : '');
+        try { localStorage.setItem('mpp_lead', v); } catch (_) {}
+      })();
     (function () {
       var novoId = function () { return (crypto.randomUUID && crypto.randomUUID()) || (Date.now() + '-' + Math.random().toString(36).slice(2)); };
       var id = novoId();

@@ -39,6 +39,10 @@
       aula3: '../assets/videos/aula-3.mp4'
     },
 
+    // Webhook (Make) que recebe quanto cada pessoa assistiu. É o mesmo das capturas: vira uma linha na planilha
+    // de leads com page_id = mpp-aulas, event_id = ID da inscrição e o resumo em cta_id. Vazio = desligado.
+    PROGRESSO_WEBHOOK_URL: 'https://hook.us2.make.com/5itm6cg6i89rjtk9mogmbhv1qg2m1loh',
+
     // Link que a pessoa envia para a família e a mensagem que vai junto.
     SHARE_URL: 'https://lp.luizgarcez.com.br/aulas/',
     SHARE_TEXT: 'Garanti minha vaga no Workshop Arquitetura do Legado, do advogado Luiz Garcez, sobre como o patrimônio da família chega aos filhos. Essa decisão envolve todos nós, e queria que você assistisse comigo. As aulas de preparação estão aqui:',
@@ -442,7 +446,7 @@
 
   <footer>
     <div class="wrap">
-      <p>Conteúdo informativo, não substitui a análise individual do seu caso. Este site não é afiliado à Meta ou ao Google. ©2026 Luiz Garcez.</p>
+      <p>Usamos cookies para acompanhar o seu progresso nas aulas. Conteúdo informativo, não substitui a análise individual do seu caso. Este site não é afiliado à Meta ou ao Google. ©2026 Luiz Garcez.</p>
     </div>
   </footer>
 
@@ -582,6 +586,57 @@
       desenharRoteiro();
     }
 
+    /* ---------- Quem está assistindo e quanto ----------
+       ID: o da inscrição (cookie mpp_lead, gravado na página de obrigado) ou um ID de visitante.
+       Cada vídeo é dividido em 20 partes de 5%; só conta a parte que realmente tocou (pular não conta). */
+    var NOMES = { boasvindas: 'Boas-vindas', aula1: 'Aula 1', aula2: 'Aula 2', aula3: 'Aula 3' };
+    var pessoa = (function () {
+      var ok = /^[\w-]{8,64}$/;
+      function ler(n) {
+        var m = document.cookie.match('(?:^|; )' + n + '=([^;]*)'), v = m ? m[1] : '';
+        if (!v) { try { v = localStorage.getItem(n) || ''; } catch (_) {} }
+        return ok.test(v) ? v : '';
+      }
+      function gravar(n, v) {
+        document.cookie = n + '=' + v + '; path=/; max-age=7776000; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : '');
+        try { localStorage.setItem(n, v); } catch (_) {}
+      }
+      var lead = new URLSearchParams(location.search).get('lead_id') || '';
+      lead = ok.test(lead) ? lead : ler('mpp_lead');
+      if (lead) { gravar('mpp_lead', lead); return lead; }
+      var vis = ler('mpp_visitante') || 'visitante-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+      gravar('mpp_visitante', vis);
+      return vis;
+    })();
+    var partes = {}, enviado = '', emEnvio = '';
+    try { partes = JSON.parse(localStorage.getItem('mpp_aulas_partes')) || {}; enviado = localStorage.getItem('mpp_aulas_enviado') || ''; } catch (_) {}
+    function porcento(ch) { var n = 0, m = partes[ch] || 0; while (m) { n += m & 1; m >>>= 1; } return n * 5; }
+    function contar(ch, v) {
+      if (!v.duration || v.paused || v.seeking) return;
+      var bit = 1 << Math.min(19, Math.floor(v.currentTime / v.duration * 20));
+      if (partes[ch] & bit) return;
+      partes[ch] = (partes[ch] || 0) | bit;
+      try { localStorage.setItem('mpp_aulas_partes', JSON.stringify(partes)); } catch (_) {}
+    }
+    function enviarProgresso() {
+      var resumo = Object.keys(NOMES).map(function (k) { return NOMES[k] + ': ' + porcento(k) + '%'; }).join(' | ');
+      if (!/^https?:/i.test(cfg.PROGRESSO_WEBHOOK_URL) || resumo === enviado || resumo === emEnvio || !/[1-9]\d*%/.test(resumo)) return;
+      emEnvio = resumo;
+      try {
+        fetch(cfg.PROGRESSO_WEBHOOK_URL, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ tipo: 'progresso_aulas', page_id: cfg.PAGE_ID, event_id: pessoa, lead_id: pessoa, cta_id: resumo,
+            page_url: location.origin + location.pathname, submitted_at: new Date().toISOString() }) }).then(function (res) {
+          if (!res.ok) throw new Error(res.status);
+          enviado = resumo; // só depois de confirmado; se a saída cancelar o envio, ele é refeito na próxima visita
+          try { localStorage.setItem('mpp_aulas_enviado', resumo); } catch (_) {}
+        }).catch(function () { emEnvio = ''; });
+      } catch (_) {}
+    }
+    // Um envio ao terminar um vídeo e a cada saída (fechar, trocar de aba ou de app), só se houve progresso novo.
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') enviarProgresso(); });
+    window.addEventListener('pagehide', enviarProgresso);
+    enviarProgresso(); // pendência da visita anterior
+
     function desenharRoteiro() {
       var ol = document.getElementById('roteiro');
       ol.textContent = '';
@@ -647,8 +702,8 @@
         v.setAttribute('aria-label', titulo);
         v.poster = id.replace(/\.mp4.*$/i, '.jpg');
         v.src = id;
-        v.addEventListener('timeupdate', function () { if (v.duration && v.currentTime / v.duration > .9) marcarVisto(i); });
-        v.addEventListener('ended', function () { marcarVisto(i); mostrarFim(v); });
+        v.addEventListener('timeupdate', function () { contar(chave, v); if (v.duration && v.currentTime / v.duration > .9) marcarVisto(i); });
+        v.addEventListener('ended', function () { marcarVisto(i); mostrarFim(v); enviarProgresso(); });
         v.addEventListener('play', function () { var f = modalVideo.querySelector('.fim'); if (f) f.remove(); });
         modalVideo.appendChild(v);
       } else if (id) {
@@ -674,6 +729,7 @@
       modal.scrollTop = 0;
     }
     function fechar() {
+      enviarProgresso();
       modal.classList.remove('aberto');
       modalVideo.textContent = '';
       document.body.style.overflow = '';
