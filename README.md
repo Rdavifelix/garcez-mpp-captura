@@ -14,6 +14,7 @@ Garcez/
 ├── aulas/index.html   # blog de lançamento: vaga confirmada, vídeo, 3 aulas, convite à família, escritório, casos e dúvidas (page_id mpp-aulas). Ajustes no MPP_CONFIG do topo; pendências aparecem como [INSERIR: ...]
 ├── obrigado-b/index.html # versão B da obrigado (page_id mpp-obrigado-b): "Sua vaga ainda não foi confirmada", pesquisa de 3 perguntas (imóveis, patrimônio, % imobilizado) e botão do grupo logo abaixo. Respostas vão para PESQUISA_WEBHOOK_URL (JSON com lead_id) e para o Pixel (SurveyAnswer / SurveyComplete)
 └── obrigado/index.html# página de obrigado — 1 botão → grupo do WhatsApp (link do XPzap)
+└── manychat-lead/    # função na Vercel (projeto garcez-manychat): coloca cada cadastro no fluxo do ManyChat. Testes: node manychat-lead/teste.mjs
 └── dashboard/         # dashboard de captação (leads da planilha + gasto Meta) — ver dashboard/README.md
 ```
 

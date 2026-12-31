@@ -27,6 +27,7 @@
      ============================================================ */
   window.MPP_CONFIG = {
     WEBHOOK_URL:  'https://hook.us2.make.com/5itm6cg6i89rjtk9mogmbhv1qg2m1loh', // Make: recebe TODO formulário enviado
+    MANYCHAT_URL: 'https://garcez-manychat.vercel.app/api/lead', // coloca o lead no fluxo do WhatsApp (manychat-lead/). Vazio = desligado
     TRACKER_URL:  '',                  // endpoint do tracker (Meta CAPI/GA4). Vazio = desligado
     // página de obrigado: resolve ao lado desta página (funciona em lp.luizgarcez.com.br e no github.io); fora de um site, usa o domínio final
     OBRIGADO_URL: (/^https?:$/.test(location.protocol) ? new URL('../obrigado-b/', location.href).href : 'https://lp.luizgarcez.com.br/obrigado-b/'),
@@ -762,6 +763,19 @@
           body: JSON.stringify(payload),
         });
         if (!hookRes.ok) throw new Error('webhook respondeu ' + hookRes.status);
+
+        // ManyChat: dispara o fluxo do WhatsApp. Espera no máximo 2 s e nunca impede o redirect; text/plain evita o preflight.
+        if (window.MPP_CONFIG.MANYCHAT_URL) {
+          await Promise.race([
+            fetch(window.MPP_CONFIG.MANYCHAT_URL, {
+              method: 'POST', keepalive: true,
+              headers: { 'Content-Type': 'text/plain' },
+              body: JSON.stringify({ name: name, first_name: fn, last_name: ln, email: email,
+                phone: phone, phone_e164: '+55' + phone, event_id: eventId }),
+            }).catch(function () {}),
+            new Promise(function (ok) { setTimeout(ok, 2000); }),
+          ]);
+        }
 
         // Tracker (Meta CAPI/GA4) é opcional e não bloqueia o redirect.
         if (window.MPP_CONFIG.TRACKER_URL) {
