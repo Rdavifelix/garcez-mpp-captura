@@ -260,8 +260,14 @@
     /* ---------- Envio das respostas (uma linha por lead, com o lead_id da captura) ---------- */
     function enviar() {
       var n = Object.keys(respostas).length / 2;
+      // O Make já grava cta_id na planilha de leads: o resumo vai nele para as 3 respostas e a captura aparecerem
+      // na linha da pesquisa (page_id = mpp-obrigado-b) sem precisar criar colunas.
+      var resumo = ['Captura: ' + origem.captura,
+        'Imóveis: ' + (respostas.imoveis_label || 'não respondeu'),
+        'Patrimônio: ' + (respostas.patrimonio_label || 'não respondeu'),
+        'Parte em imóveis: ' + (respostas.imobilizado_label || 'não respondeu')].join(' | ');
       var corpo = JSON.stringify(Object.assign({
-        tipo: 'pesquisa_obrigado', page_id: cfg.PAGE_ID,
+        tipo: 'pesquisa_obrigado', page_id: cfg.PAGE_ID, cta_id: resumo,
         lead_id: window.MPP_LEAD_ID, event_id: window.MPP_LEAD_ID,
         respostas_completas: n === perguntas.length,
         page_url: location.href, submitted_at: new Date().toISOString(), data_hora: agoraBrasilia()
