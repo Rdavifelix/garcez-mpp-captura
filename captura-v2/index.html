@@ -778,7 +778,7 @@
 
         // Lead entregue -> redireciona para a pagina de obrigado, preservando UTMs/query da URL.
         submitBtn.textContent = 'Redirecionando…';
-        const qs = new URLSearchParams(window.location.search); qs.set('lead_id', eventId);
+        const qs = new URLSearchParams(window.location.search); qs.set('lead_id', eventId); qs.set('captura', window.MPP_CONFIG.PAGE_ID); // origem, usada pela pesquisa da obrigado-b
         window.location.href = window.MPP_CONFIG.OBRIGADO_URL + '?' + qs.toString();
         return;
       } catch (err) {

@@ -21,8 +21,8 @@
     // Link do grupo do WhatsApp (mesmo da obrigado; pode ser o redirect do XPzap).
     GROUP_URL: 'https://chat.whatsapp.com/H2PrPMpSirP4qmxvi2VzYL?mode=gi_t',
     // Webhook (Make) que recebe as respostas da pesquisa, em JSON, com o lead_id da captura.
-    // É o mesmo webhook das capturas: no Make, filtrar por tipo = 'pesquisa_obrigado' e atualizar a linha
-    // do lead pelo lead_id, para não criar um lead novo a cada resposta. Vazio = respostas só no Pixel.
+    // É o mesmo webhook das capturas: no Make, filtrar por tipo = 'pesquisa_obrigado' e gravar na planilha
+    // da pesquisa, para não criar um lead novo a cada resposta. O campo 'captura' diz de qual página a pessoa veio. Vazio = respostas só no Pixel.
     PESQUISA_WEBHOOK_URL: 'https://hook.us2.make.com/5itm6cg6i89rjtk9mogmbhv1qg2m1loh',
     // Endpoint do tracker (mesmo da página de captura). Deixe '' para desligar.
     TRACKER_URL: '',
@@ -193,7 +193,7 @@
         </fieldset>
 
         <fieldset class="pergunta" data-campo="imobilizado" hidden>
-          <legend>Qual percentual do seu patrimônio está imobilizado hoje?</legend>
+          <legend>Qual parte do seu patrimônio está em IMÓVEIS hoje?</legend>
           <div class="opcoes">
             <label class="op"><input type="radio" name="imobilizado" value="menos-25"><span>Menos de 25%</span></label>
             <label class="op"><input type="radio" name="imobilizado" value="25-50"><span>De 25% a 50%</span></label>
@@ -236,8 +236,25 @@
     var respostas = {}, atual = 0, enviado = '';
 
     function track(nome, dados) {
-      dados = dados || {}; dados.page_id = cfg.PAGE_ID;
+      dados = dados || {}; dados.page_id = cfg.PAGE_ID; dados.captura = origem.captura;
       try { if (window.fbq) fbq('trackCustom', nome, dados); } catch (_) {}
+    }
+
+    /* ---------- Origem: captura em que a pessoa se inscreveu e UTMs guardadas por ela ---------- */
+    var origem = (function () {
+      var q = new URLSearchParams(location.search), a = {};
+      try { a = JSON.parse(localStorage.getItem('mpp_attr')) || {}; } catch (_) {}
+      var captura = q.get('captura') || '';
+      if (!captura) { // sem o parâmetro: usa a página de onde a pessoa veio
+        var m = /\/(captura[a-z0-9-]*)\//.exec(document.referrer || '');
+        captura = m ? 'mpp-' + m[1] : 'nao_identificada';
+      }
+      var o = { captura: captura };
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'].forEach(function (k) { o[k] = q.get(k) || a[k] || ''; });
+      return o;
+    })();
+    function agoraBrasilia() {
+      try { return new Date().toLocaleString('sv-SE', { timeZone: 'America/Sao_Paulo' }); } catch (_) { return new Date().toISOString(); }
     }
 
     /* ---------- Envio das respostas (uma linha por lead, com o lead_id da captura) ---------- */
@@ -247,8 +264,8 @@
         tipo: 'pesquisa_obrigado', page_id: cfg.PAGE_ID,
         lead_id: window.MPP_LEAD_ID, event_id: window.MPP_LEAD_ID,
         respostas_completas: n === perguntas.length,
-        page_url: location.href, submitted_at: new Date().toISOString()
-      }, respostas));
+        page_url: location.href, submitted_at: new Date().toISOString(), data_hora: agoraBrasilia()
+      }, origem, { imoveis: '', imoveis_label: '', patrimonio: '', patrimonio_label: '', imobilizado: '', imobilizado_label: '' }, respostas));
       if (!n || !/^https?:\/\//i.test(cfg.PESQUISA_WEBHOOK_URL) || enviado === JSON.stringify(respostas)) return;
       enviado = JSON.stringify(respostas);
       try {
