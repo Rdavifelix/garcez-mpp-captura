@@ -233,14 +233,40 @@
     /* ---------- Tela do vídeo ---------- */
     .modal { position: fixed; inset: 0; z-index: 50; display: none; flex-direction: column; background: #000; overflow-y: auto; }
     .modal.aberto { display: flex; }
-    .modal-topo { display: flex; align-items: center; gap: 12px; padding: 10px 14px; }
-    .modal-topo h3 { flex: 1; min-width: 0; font-size: 15px; font-weight: 600; }
+    .modal-topo { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 14px; }
+    .modal-topo .btn { min-height: 44px; padding: 8px 14px; font-size: 15px; }
+    .modal-onde { font-size: 14px; font-weight: 600; color: var(--gold-soft); }
+    .modal-corpo { width: 100%; margin: 0 auto; }
     .modal-video { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #05070f; max-height: 78vh; margin: 0 auto; }
     .modal-video iframe, .modal-video video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
     .modal-video .aviso { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 24px; color: var(--gold-soft); font-weight: 600; }
-    .modal-pe { padding: 14px; display: grid; gap: 12px; width: 100%; max-width: 760px; margin: 0 auto; }
-    .modal-pe p { color: var(--ink-soft); font-size: 15px; }
-    .modal-pe .btn { min-height: 54px; font-size: 17px; }
+    .modal-pe { padding: 16px 16px 4px; }
+    .modal-pe h3 { font-family: var(--serif); font-size: 23px; line-height: 1.25; font-weight: 600; }
+    .modal-pe .desc { color: var(--ink-soft); font-size: 15px; margin-top: 6px; }
+    .passo { margin-top: 16px; }
+    .passo .btn { width: 100%; min-height: 60px; font-size: 18px; white-space: normal; }
+    .passo .dica { margin-top: 8px; text-align: center; font-size: 14px; color: var(--ink-mute); }
+
+    /* Aviso sobre o vídeo quando a aula termina */
+    .fim { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 14px; text-align: center; background: #01030c; }
+    .fim strong { font-size: 18px; line-height: 1.3; }
+    .fim .btn { min-height: 52px; padding: 10px 24px; font-size: 17px; }
+    .fim .rever { background: none; border: 0; cursor: pointer; min-height: 44px; padding: 0 12px; color: var(--ink-soft); font-size: 15px; text-decoration: underline; }
+
+    /* Roteiro: o que já foi visto, onde a pessoa está e o que falta */
+    .roteiro { padding: 22px 16px calc(28px + env(safe-area-inset-bottom)); }
+    .roteiro h4 { font-size: 16px; font-weight: 600; margin-bottom: 8px; }
+    .roteiro ol { list-style: none; }
+    .roteiro li + li { border-top: 1px solid var(--line); }
+    .item { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; padding: 10px; text-align: left; background: none; border: 0; border-radius: 8px; cursor: pointer; text-decoration: none; }
+    .item .bola { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(201,163,90,.6); display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; color: var(--gold-soft); }
+    .item .bola svg { width: 18px; height: 18px; }
+    .item .txt { flex: 1; min-width: 0; font-size: 15px; font-weight: 500; line-height: 1.35; }
+    .item small { display: block; font-size: 13px; font-weight: 400; color: var(--ink-mute); }
+    .item.agora { background: rgba(201,163,90,.14); }
+    .item.agora small { color: var(--gold-soft); font-weight: 600; }
+    .item.agora .bola, .item.visto .bola { background: var(--ouro); border: 0; color: #1a1405; }
+    .item.grupo .bola { border-color: var(--wa); color: var(--wa); }
 
     @media (min-width: 760px) {
       body { padding-bottom: 0; font-size: 17px; }
@@ -274,7 +300,22 @@
       .familia h2 { font-size: 26px; margin: 0; }
       .familia .btn { width: auto; }
       .mais { padding-top: 40px; }
-      .modal-topo { padding: 14px 40px; }
+      .modal-topo { padding: 14px 40px; width: 100%; max-width: 1320px; margin: 0 auto; }
+      .modal-corpo { max-width: 1320px; padding: 0 40px; }
+      .modal-pe { padding: 22px 0 8px; }
+      .modal-pe h3 { font-size: 30px; }
+      .modal-pe .desc { font-size: 17px; }
+      .roteiro { padding: 24px 0 40px; }
+      .fim strong { font-size: 24px; }
+    }
+    @media (min-width: 1000px) {
+      .modal-corpo { display: grid; grid-template-columns: minmax(0, 1fr) 360px; column-gap: 36px; align-items: start; }
+      .modal-video { grid-column: 1; }
+      .modal-pe { grid-column: 1; }
+      .roteiro { grid-column: 2; grid-row: 1 / span 2; padding-top: 0; }
+      .passo { display: flex; align-items: center; gap: 18px; }
+      .passo .btn { width: auto; padding: 12px 32px; }
+      .passo .dica { margin: 0; text-align: left; }
     }
   </style>
 </head>
@@ -420,13 +461,23 @@
   <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTit">
     <div class="modal-topo">
       <button type="button" class="btn btn-cinza" id="modalFechar">← Voltar</button>
-      <h3 id="modalTit"></h3>
+      <span class="modal-onde" id="modalOnde"></span>
     </div>
-    <div class="modal-video" id="modalVideo"></div>
-    <div class="modal-pe">
-      <p id="modalDesc"></p>
-      <button type="button" class="btn btn-play" id="modalProx"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg> <span id="modalProxTxt"></span></button>
-      <a class="btn btn-wa cheio js-grupo" id="modalGrupo" data-local="fim-das-aulas" href="https://chat.whatsapp.com/HBlkd53hgfTDhgcqObq6vs" rel="noopener" hidden><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.1.6 4.2 1.6 6L4 29l8.2-1.6c1.8.9 3.7 1.4 5.8 1.4 6.6 0 12-5.4 12-12S22.6 3 16 3zm0 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-4.9 1 1-4.8-.2-.4c-1-1.6-1.5-3.4-1.5-5.3C5 9.5 9.9 4.6 16 4.6S27 9.5 27 15.6 22.1 24.8 16 24.8zm5.6-6.8c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-1.8-.9-3-1.6-4.2-3.6-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5 0-.2-.7-1.7-1-2.3-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.3 5.2 4.6 2 .8 2.7.9 3.7.8.6-.1 1.8-.7 2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.2-.6-.4z"/></svg> Entrar no grupo do WhatsApp</a>
+    <div class="modal-corpo">
+      <div class="modal-video" id="modalVideo"></div>
+      <div class="modal-pe">
+        <h3 id="modalTit" tabindex="-1"></h3>
+        <p class="desc" id="modalDesc"></p>
+        <div class="passo">
+          <button type="button" class="btn btn-play" id="modalProx"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg> <span id="modalProxTxt"></span></button>
+          <a class="btn btn-wa cheio js-grupo" id="modalGrupo" data-local="fim-das-aulas" href="https://chat.whatsapp.com/HBlkd53hgfTDhgcqObq6vs" rel="noopener" hidden><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.1.6 4.2 1.6 6L4 29l8.2-1.6c1.8.9 3.7 1.4 5.8 1.4 6.6 0 12-5.4 12-12S22.6 3 16 3zm0 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-4.9 1 1-4.8-.2-.4c-1-1.6-1.5-3.4-1.5-5.3C5 9.5 9.9 4.6 16 4.6S27 9.5 27 15.6 22.1 24.8 16 24.8zm5.6-6.8c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-1.8-.9-3-1.6-4.2-3.6-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5 0-.2-.7-1.7-1-2.3-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.3 5.2 4.6 2 .8 2.7.9 3.7.8.6-.1 1.8-.7 2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.2-.6-.4z"/></svg> Entrar no grupo do WhatsApp</a>
+          <p class="dica" id="modalDica"></p>
+        </div>
+      </div>
+      <div class="roteiro">
+        <h4>Seu passo a passo até o workshop</h4>
+        <ol id="roteiro"></ol>
+      </div>
     </div>
   </div>
 
@@ -515,6 +566,72 @@
     var modalVideo = document.getElementById('modalVideo');
     var prox = document.getElementById('modalProx');
     var atual = 0, quemAbriu = null;
+    var ICONE_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg>';
+    var ICONE_OK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+    var totalAulas = eps.length - 1; // o primeiro item é o recado de boas-vindas
+
+    // Aulas já assistidas, guardadas só no aparelho da pessoa.
+    var vistos = {};
+    try { vistos = JSON.parse(localStorage.getItem('mpp_aulas_vistas')) || {}; } catch (_) {}
+    function marcarVisto(i) {
+      var chave = eps[i].dataset.video;
+      if (vistos[chave]) return;
+      vistos[chave] = 1;
+      try { localStorage.setItem('mpp_aulas_vistas', JSON.stringify(vistos)); } catch (_) {}
+      track('VideoComplete', { video: chave });
+      desenharRoteiro();
+    }
+
+    function desenharRoteiro() {
+      var ol = document.getElementById('roteiro');
+      ol.textContent = '';
+      eps.forEach(function (ep, i) {
+        var agora = i === atual, visto = !!vistos[ep.dataset.video];
+        var li = document.createElement('li'), b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'item' + (agora ? ' agora' : '') + (visto ? ' visto' : '');
+        if (agora) b.setAttribute('aria-current', 'step');
+        b.innerHTML = '<span class="bola"></span><span class="txt"><span></span><small></small></span>';
+        var bola = b.querySelector('.bola');
+        if (visto) bola.innerHTML = ICONE_OK;
+        else if (agora || i === 0) bola.innerHTML = ICONE_PLAY;
+        else bola.textContent = i;
+        b.querySelector('.txt span').textContent = ep.dataset.titulo;
+        b.querySelector('small').textContent = (agora ? 'Você está aqui' : visto ? 'Concluído' : ep.querySelector('.ep-dur').textContent.trim());
+        b.addEventListener('click', function () { if (i !== atual) irPara(i); else modal.scrollTop = 0; });
+        li.appendChild(b); ol.appendChild(li);
+      });
+      var liG = document.createElement('li'), a = document.createElement('a');
+      a.className = 'item grupo'; a.href = grupo; a.rel = 'noopener';
+      a.innerHTML = '<span class="bola"></span><span class="txt"><span>Entrar no grupo do WhatsApp</span><small>É por lá que o link do workshop é enviado</small></span>';
+      a.querySelector('.bola').appendChild(document.querySelector('#modalGrupo svg').cloneNode(true));
+      a.addEventListener('click', function () { track('JoinGroupClick', { local: 'roteiro' }); });
+      liG.appendChild(a); ol.appendChild(liG);
+    }
+
+    // Terminou o vídeo: o próximo passo aparece em cima dele.
+    function mostrarFim(v) {
+      if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen();
+      else if (v.webkitDisplayingFullscreen && v.webkitExitFullscreen) v.webkitExitFullscreen();
+      if (modalVideo.querySelector('.fim')) return;
+      var temProx = atual < eps.length - 1;
+      var f = document.createElement('div'); f.className = 'fim';
+      var t = document.createElement('strong');
+      t.textContent = temProx ? 'Muito bem! Agora continue:' : 'Muito bem! O último passo é entrar no grupo:';
+      var origem = temProx ? prox : document.getElementById('modalGrupo');
+      var b = origem.cloneNode(true);
+      b.querySelectorAll('[id]').forEach(function (e) { e.removeAttribute('id'); }); b.removeAttribute('id');
+      b.addEventListener('click', function () { if (temProx) irPara(atual + 1); else track('JoinGroupClick', { local: 'fim-do-video' }); });
+      var rever = document.createElement('button');
+      rever.type = 'button'; rever.className = 'rever'; rever.textContent = 'Assistir de novo';
+      rever.addEventListener('click', function () { f.remove(); v.currentTime = 0; v.play(); });
+      f.appendChild(t); f.appendChild(b); f.appendChild(rever);
+      modalVideo.appendChild(f);
+    }
+    function irPara(i) {
+      mostrar(i);
+      document.getElementById('modalTit').focus({ preventScroll: true });
+    }
 
     function mostrar(i) {
       atual = i;
@@ -530,6 +647,9 @@
         v.setAttribute('aria-label', titulo);
         v.poster = id.replace(/\.mp4.*$/i, '.jpg');
         v.src = id;
+        v.addEventListener('timeupdate', function () { if (v.duration && v.currentTime / v.duration > .9) marcarVisto(i); });
+        v.addEventListener('ended', function () { marcarVisto(i); mostrarFim(v); });
+        v.addEventListener('play', function () { var f = modalVideo.querySelector('.fim'); if (f) f.remove(); });
         modalVideo.appendChild(v);
       } else if (id) {
         var f = document.createElement('iframe');
@@ -547,7 +667,10 @@
       var temProx = i < eps.length - 1;
       prox.hidden = !temProx;
       document.getElementById('modalGrupo').hidden = temProx;
-      if (temProx) document.getElementById('modalProxTxt').textContent = 'Próxima: ' + eps[i + 1].dataset.rotulo;
+      if (temProx) document.getElementById('modalProxTxt').textContent = 'Ir para a ' + eps[i + 1].dataset.rotulo;
+      document.getElementById('modalOnde').textContent = i === 0 ? 'Comece por aqui' : 'Aula ' + i + ' de ' + totalAulas;
+      document.getElementById('modalDica').textContent = temProx ? 'Assista até o fim e depois toque neste botão.' : 'Último passo: o link do workshop é enviado no grupo.';
+      desenharRoteiro();
       modal.scrollTop = 0;
     }
     function fechar() {
@@ -565,7 +688,7 @@
         document.getElementById('modalFechar').focus();
       });
     });
-    prox.addEventListener('click', function () { mostrar(atual + 1); });
+    prox.addEventListener('click', function () { irPara(atual + 1); });
     document.getElementById('modalFechar').addEventListener('click', fechar);
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal.classList.contains('aberto')) fechar(); });
   })();
