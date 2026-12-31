@@ -7,7 +7,7 @@
 // Quem não entra no fluxo vira uma linha na planilha com page_id = manychat-pendente e o motivo em cta_id;
 // o event_id é o mesmo da linha do cadastro, onde estão nome e telefone.
 
-const API = "https://api.manychat.com/fb/subscriber/";
+const API = "https://api.manychat.com/fb/";
 const ORIGEM = "https://lp.luizgarcez.com.br";
 
 async function mc(caminho, corpo) {
@@ -41,7 +41,7 @@ async function buscar(lead, fone) {
   const consultas = ["phone=" + encodeURIComponent(fone)];
   if (lead.email) consultas.push("email=" + encodeURIComponent(lead.email));
   for (const q of consultas) {
-    const c = await mc("findBySystemField?" + q).catch((e) => { if (e.status === 400 || e.status === 404) return null; throw e; });
+    const c = await mc("subscriber/findBySystemField?" + q).catch((e) => { if (e.status === 400 || e.status === 404) return null; throw e; });
     // Só serve o contato que tem este mesmo WhatsApp; outro receberia a mensagem no lugar da pessoa.
     if (c && c.id && chave(c.whatsapp_phone) === chave(fone)) return c;
   }
@@ -52,12 +52,12 @@ async function contato(lead, fone) {
   const base = { first_name: lead.first_name || lead.name || "", last_name: lead.last_name || "", whatsapp_phone: fone };
   const recusado = (e) => { if (e.status !== 400) throw e; return e; };
   // O e-mail vai junto para o contato poder ser encontrado em um próximo cadastro.
-  const a = await mc("createSubscriber", lead.email ? { ...base, email: lead.email, has_opt_in_email: false } : base).catch(recusado);
+  const a = await mc("subscriber/createSubscriber", lead.email ? { ...base, email: lead.email, has_opt_in_email: false } : base).catch(recusado);
   if (!(a instanceof Error)) return a;
   const existente = await buscar(lead, fone);
   if (existente) return existente;
   // O e-mail pode pertencer a outro contato: tenta só com o WhatsApp.
-  const b = lead.email ? await mc("createSubscriber", base).catch(recusado) : a;
+  const b = lead.email ? await mc("subscriber/createSubscriber", base).catch(recusado) : a;
   if (!(b instanceof Error)) return b;
   throw b;
 }
@@ -79,6 +79,13 @@ module.exports = async (req, res) => {
   res.setHeader("Access-Control-Allow-Headers", "content-type");
   res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
   if (req.method === "OPTIONS") { res.statusCode = 204; return res.end(); }
+  // GET: diz se a chave funciona e se a tag existe, sem enviar nada.
+  if (req.method === "GET") {
+    try {
+      const tags = await mc("page/getTags");
+      return send(200, { chave: true, tag: tags.some((t) => t.name === (process.env.MANYCHAT_TAG || "[Onboarding][WB]")) });
+    } catch (e) { return send(503, { chave: false, configurada: !!process.env.MANYCHAT_API_KEY, status: e.status || null }); }
+  }
   if (req.method !== "POST") return send(405, { error: "method" });
   if (req.headers.origin !== ORIGEM) return send(403, { error: "origem" });
 
@@ -95,7 +102,7 @@ module.exports = async (req, res) => {
     const c = await contato(lead, fone);
     // Cadastro repetido na mesma turma: a mensagem já foi disparada.
     if ((c.tags || []).some((t) => t.name === tag)) return send(200, { ok: true, repetido: true });
-    await mc("addTagByName", { subscriber_id: Number(c.id), tag_name: tag });
+    await mc("subscriber/addTagByName", { subscriber_id: Number(c.id), tag_name: tag });
     send(200, { ok: true });
   } catch (e) {
     await pendencia(lead, e.message);
